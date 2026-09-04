@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía 1: Prototipo, problemática, objetivos y ejes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FDFDFB;
+    --ink:#28222B;
+    --ink-soft:#5C5462;
+    --guinda:#7C1E3F;
+    --guinda-tint:#F6EBEF;
+    --c-verbo:#7C1E3F;   --c-verbo-bg:#F6E7EC;
+    --c-que:#1D4E89;     --c-que-bg:#E7EEF7;
+    --c-como:#2E7D4F;    --c-como-bg:#E7F2EB;
+    --c-para:#B45309;    --c-para-bg:#FBEFDF;
+    --line:#E4E0DC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Archivo',system-ui,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    font-size:16.5px;
+  }
+  .wrap{max-width:740px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Portada ---------- */
+  header{
+    background:var(--guinda);
+    color:#fff;
+    padding:56px 0 48px;
+  }
+  header .kicker{
+    font-variation-settings:'wdth' 110;
+    font-weight:600;font-size:.95rem;color:#E9C7D3;
+    margin-bottom:14px;
+  }
+  header h1{
+    font-variation-settings:'wdth' 118;
+    font-weight:850;
+    font-size:clamp(1.7rem,5.5vw,2.6rem);
+    line-height:1.12;
+    margin-bottom:18px;
+  }
+  header p{max-width:56ch;color:#F3E2E9}
+  header .meta{margin-top:22px;font-size:.9rem;color:#D8AABB}
+
+  /* ---------- Secciones ---------- */
+  section{padding:44px 0 8px}
+  .parte{
+    display:flex;align-items:baseline;gap:14px;
+    border-bottom:3px solid var(--guinda);
+    padding-bottom:10px;margin-bottom:24px;
+  }
+  .parte .letra{
+    font-variation-settings:'wdth' 120;
+    font-weight:850;font-size:2rem;color:var(--guinda);
+  }
+  .parte h2{
+    font-variation-settings:'wdth' 112;
+    font-weight:750;font-size:1.35rem;line-height:1.2;
+  }
+  h3{
+    font-variation-settings:'wdth' 108;
+    font-weight:700;font-size:1.08rem;
+    margin:28px 0 10px;
+  }
+  p{margin-bottom:14px}
+  p.soft{color:var(--ink-soft)}
+  strong{font-weight:700}
+
+  /* ---------- Cajas ---------- */
+  .caja{
+    background:#fff;border:1.5px solid var(--line);
+    border-radius:10px;padding:18px 20px;margin:18px 0;
+  }
+  .caja.guinda{background:var(--guinda-tint);border-color:#E3C4D0}
+  .caja h4{font-weight:700;margin-bottom:8px;font-size:1rem}
+  ul,ol{padding-left:22px;margin-bottom:14px}
+  li{margin-bottom:8px}
+  li::marker{color:var(--guinda);font-weight:700}
+
+  /* ---------- Ciclo del prototipo ---------- */
+  .ciclo{list-style:none;padding:0;margin:20px 0;counter-reset:et}
+  .ciclo{position:relative}
+  .ciclo::before{
+    content:'';position:absolute;left:30px;top:20px;bottom:20px;
+    width:2px;background:var(--line);
+  }
+  .ciclo li{
+    counter-increment:et;
+    position:relative;
+    padding:12px 16px 12px 58px;
+    background:#fff;border:1.5px solid var(--line);
+    border-radius:10px;margin-bottom:12px;
+  }
+  .ciclo li::before{
+    content:counter(et);
+    position:absolute;left:16px;top:14px;
+    width:30px;height:30px;border-radius:50%;
+    background:var(--guinda);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:.95rem;
+  }
+  .ciclo li b{display:block}
+  .ciclo li span{font-size:.93rem;color:var(--ink-soft)}
+  .ciclo li.loop{
+    border-style:dashed;border-color:var(--c-como);
+    background:var(--c-como-bg);
+  }
+  .ciclo li.loop::before{background:var(--c-como)}
+
+  /* ---------- Embudo ---------- */
+  .embudo{list-style:none;padding:0;counter-reset:paso;margin:20px 0}
+  .embudo li{
+    counter-increment:paso;
+    position:relative;
+    padding:14px 16px 14px 58px;
+    background:#fff;border:1.5px solid var(--line);
+    border-radius:10px;margin-bottom:10px;
+  }
+  .embudo li::before{
+    content:counter(paso);
+    position:absolute;left:16px;top:50%;transform:translateY(-50%);
+    width:30px;height:30px;border-radius:50%;
+    background:var(--guinda);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:.95rem;
+  }
+
+  /* ---------- Fórmula del objetivo ---------- */
+  .leyenda{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+  .chip{
+    padding:5px 12px;border-radius:999px;
+    font-weight:700;font-size:.85rem;border:1.5px solid;
+  }
+  .chip.verbo{color:var(--c-verbo);background:var(--c-verbo-bg);border-color:var(--c-verbo)}
+  .chip.que{color:var(--c-que);background:var(--c-que-bg);border-color:var(--c-que)}
+  .chip.como{color:var(--c-como);background:var(--c-como-bg);border-color:var(--c-como)}
+  .chip.para{color:var(--c-para);background:var(--c-para-bg);border-color:var(--c-para)}
+
+  .formula-bloques{display:flex;flex-direction:column;gap:10px;margin:20px 0}
+  .bloque{
+    border-radius:10px;padding:12px 16px;
+    border:1.5px solid;
+  }
+  .bloque .rol{font-size:.78rem;font-weight:800;letter-spacing:.02em;display:block;margin-bottom:2px}
+  .bloque .texto{font-size:1.02rem;font-weight:600}
+  .bloque.verbo{background:var(--c-verbo-bg);border-color:var(--c-verbo)}
+  .bloque.verbo .rol{color:var(--c-verbo)}
+  .bloque.que{background:var(--c-que-bg);border-color:var(--c-que)}
+  .bloque.que .rol{color:var(--c-que)}
+  .bloque.como{background:var(--c-como-bg);border-color:var(--c-como)}
+  .bloque.como .rol{color:var(--c-como)}
+  .bloque.para{background:var(--c-para-bg);border-color:var(--c-para)}
+  .bloque.para .rol{color:var(--c-para)}
+
+  .objetivo-armado{
+    background:#fff;border:2px solid var(--guinda);
+    border-radius:12px;padding:20px 22px;margin:18px 0;
+    font-size:1.08rem;line-height:1.75;font-weight:500;
+  }
+  .objetivo-armado .titulo{
+    display:block;font-size:.8rem;font-weight:800;color:var(--guinda);
+    margin-bottom:8px;
+  }
+  mark{border-radius:5px;padding:1px 5px;font-weight:650;color:inherit}
+  mark.verbo{background:var(--c-verbo-bg);box-shadow:inset 0 -2px 0 var(--c-verbo)}
+  mark.que{background:var(--c-que-bg);box-shadow:inset 0 -2px 0 var(--c-que)}
+  mark.como{background:var(--c-como-bg);box-shadow:inset 0 -2px 0 var(--c-como)}
+  mark.para{background:var(--c-para-bg);box-shadow:inset 0 -2px 0 var(--c-para)}
+
+  /* ---------- Objetivos específicos ---------- */
+  .esp{list-style:none;padding:0;counter-reset:esp;margin:14px 0}
+  .esp li{
+    counter-increment:esp;
+    position:relative;padding:12px 14px 12px 46px;
+    border-left:4px solid var(--guinda);
+    background:#fff;border-radius:0 10px 10px 0;
+    border-top:1.5px solid var(--line);border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);
+    margin-bottom:10px;line-height:1.7;
+  }
+  .esp li::before{
+    content:counter(esp);
+    position:absolute;left:12px;top:14px;
+    width:24px;height:24px;border-radius:6px;
+    background:var(--guinda-tint);color:var(--guinda);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:.85rem;
+  }
+
+  /* ---------- Tablas ---------- */
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem}
+  th,td{border:1.5px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:var(--guinda-tint);color:var(--guinda);font-weight:750}
+  .mal{color:#A33;font-weight:600}
+  .bien{color:var(--c-como);font-weight:600}
+
+  /* ---------- Ejes (details) ---------- */
+  details.eje{
+    border:1.5px solid var(--line);border-radius:12px;
+    margin-bottom:14px;background:#fff;overflow:hidden;
+  }
+  details.eje > summary{
+    cursor:pointer;list-style:none;
+    padding:16px 18px;
+    display:flex;align-items:center;gap:12px;
+    font-variation-settings:'wdth' 108;
+    font-weight:750;font-size:1.05rem;
+  }
+  details.eje > summary::-webkit-details-marker{display:none}
+  details.eje > summary::after{
+    content:'+';margin-left:auto;
+    font-size:1.4rem;font-weight:600;color:var(--guinda);
+    transition:transform .2s;
+  }
+  details.eje[open] > summary::after{transform:rotate(45deg)}
+  details.eje[open] > summary{border-bottom:1.5px solid var(--line);background:var(--guinda-tint)}
+  .eje-cuerpo{padding:16px 18px 6px}
+  .eje-def{color:var(--ink-soft);font-size:.95rem;margin-bottom:16px}
+
+  .idea{
+    border-top:1.5px dashed var(--line);
+    padding:16px 0 10px;
+  }
+  .idea:first-of-type{border-top:none;padding-top:4px}
+  .idea h5{font-weight:750;font-size:1rem;margin-bottom:6px}
+  .idea .obj{
+    background:var(--paper);border:1.5px solid var(--line);
+    border-radius:10px;padding:12px 14px;margin:8px 0;
+    line-height:1.8;font-size:.97rem;
+  }
+  .sust{
+    display:flex;gap:8px;align-items:flex-start;
+    font-size:.92rem;color:var(--ink-soft);
+    margin:8px 0 6px;
+  }
+  .sust .ico{
+    flex:none;margin-top:2px;
+    color:var(--c-como);font-weight:900;
+  }
+  .sust b{color:var(--c-como)}
+
+  details.ver-esp{
+    margin:8px 0 6px;
+    border:1.5px solid var(--line);
+    border-radius:10px;background:var(--paper);
+  }
+  details.ver-esp summary{
+    cursor:pointer;list-style:none;
+    padding:9px 14px;
+    font-weight:700;font-size:.88rem;color:var(--guinda);
+  }
+  details.ver-esp summary::-webkit-details-marker{display:none}
+  details.ver-esp summary::before{content:'▸ ';font-size:.8rem}
+  details.ver-esp[open] summary::before{content:'▾ '}
+  details.ver-esp ol{
+    padding:0 14px 6px 34px;font-size:.92rem;line-height:1.75;
+  }
+  details.ver-esp ol li{margin-bottom:8px}
+
+  .nota-doble{
+    background:var(--c-como-bg);border:1.5px solid var(--c-como);
+    border-radius:12px;padding:18px 20px;margin:22px 0;
+  }
+  .nota-doble h4{color:var(--c-como);margin-bottom:8px}
+
+  .alerta{
+    background:var(--c-para-bg);border:1.5px solid var(--c-para);
+    border-radius:12px;padding:18px 20px;margin:22px 0;
+  }
+  .alerta h4{color:var(--c-para);margin-bottom:8px}
+
+  .nota-azul{
+    background:var(--c-que-bg);border:1.5px solid var(--c-que);
+    border-radius:12px;padding:18px 20px;margin:22px 0;
+  }
+  .nota-azul h4{color:var(--c-que);margin-bottom:8px}
+
+  /* ---------- Ficha ---------- */
+  .ficha{
+    background:#fff;border:2px solid var(--guinda);
+    border-radius:14px;padding:24px 22px;margin:20px 0 30px;
+  }
+  .ficha h3{margin-top:0;color:var(--guinda)}
+  .campo{margin-bottom:18px}
+  .campo label{display:block;font-weight:700;font-size:.95rem;margin-bottom:5px}
+  .campo .hint{display:block;font-weight:400;font-size:.85rem;color:var(--ink-soft);margin-bottom:6px}
+  .linea{border-bottom:1.5px solid var(--ink);height:26px}
+  .lineas-3 .linea{margin-bottom:14px}
+  .cuadro{
+    border:1.5px solid var(--ink);border-radius:8px;
+    min-height:84px;
+  }
+  .check-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+  .check-row .box{
+    flex:none;width:18px;height:18px;border:2px solid var(--ink);
+    border-radius:4px;margin-top:3px;
+  }
+
+  .btn{
+    font:inherit;font-weight:700;font-size:.88rem;
+    padding:7px 14px;border-radius:999px;
+    border:1.5px solid var(--guinda);background:#fff;color:var(--guinda);
+    cursor:pointer;margin-right:6px;
+  }
+  .btn:hover{background:var(--guinda-tint)}
+  a.btn{text-decoration:none;display:inline-block;margin-bottom:6px}
+  .btn:focus-visible{outline:3px solid var(--c-que);outline-offset:2px}
+
+  footer{
+    border-top:1.5px solid var(--line);
+    margin-top:30px;padding:26px 0 40px;
+    font-size:.88rem;color:var(--ink-soft);
+  }
+
+  @media print{
+    header{background:var(--guinda)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    details.eje{page-break-inside:avoid}
+    details.eje > summary::after{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Concurso “Premio a los Mejores Prototipos del Nivel Medio Superior” · Guía 1 de la serie</div>
+    <h1>Qué es un prototipo, cómo elegir tu problemática y redactar objetivos que sí se cumplen</h1>
+    <p>Antes de soldar, programar o cortar material, todo prototipo empieza con dos decisiones: <strong>qué problema vas a resolver</strong> y <strong>cómo lo vas a decir en un objetivo</strong>. Esta guía te lleva paso a paso, con ejemplos pensados para 5.º semestre de Técnico en Sistemas Digitales.</p>
+    <div class="meta">Al terminar de leerla, descarga la ficha de la Parte E, trabájala con tu equipo y registra tu proyecto en el formulario.</div>
+  </div>
+</header>
+
+
+<!-- ================= CÓMO USAR ESTA GUÍA ================= -->
+<section id="inicio" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="caja guinda" style="margin-top:0">
+      <h4>Tu primera semana: por dónde empezar</h4>
+      <ol style="margin-bottom:0">
+        <li><strong>Lean la Parte A</strong> en equipo (10 minutos): qué es un prototipo y cómo se desarrolla.</li>
+        <li><strong>Hagan el ejercicio del embudo</strong> de la Parte B en una hoja y elijan su problemática.</li>
+        <li><strong>Redacten su objetivo general y 3 específicos</strong> con la fórmula de colores de la Parte C.</li>
+        <li><strong>Elijan su eje</strong> en la Parte D; ahí hay ideas por si aún no tienen proyecto.</li>
+        <li><strong>Descarguen e impriman la ficha de la Parte E</strong>, llénenla en equipo como borrador y, cuando esté lista, <strong>registren su proyecto en el formulario</strong>.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTE A: QUÉ ES UN PROTOTIPO ================= -->
+<section id="parte-a">
+  <div class="wrap">
+    <div class="parte"><span class="letra">A</span><h2>¿Qué es un prototipo y qué se espera de él?</h2></div>
+
+    <p>La palabra viene del griego: <em>protos</em>, “el primero”, y <em>tipos</em>, “modelo”. Un prototipo es <strong>el primer objeto o dispositivo original que se fabrica</strong> de una idea; de él se toman las lecciones para construir versiones cada vez mejores. No es la versión perfecta ni la definitiva: es la versión que ya existe, funciona y se puede poner a prueba.</p>
+
+    <h3>¿Para qué sirve?</h3>
+    <ul>
+      <li><strong>Aterriza una idea en la realidad.</strong> Una cosa es imaginar “un riego automático” y otra es tenerlo funcionando; el prototipo obliga a resolver los detalles reales.</li>
+      <li><strong>Permite equivocarse barato.</strong> Es mejor descubrir un error en la maqueta que en un producto terminado; el prototipo se cuestiona y se corrige constantemente.</li>
+      <li><strong>Demuestra que la solución funciona.</strong> Con mediciones y pruebas, no con promesas; eso es lo que evalúa el jurado.</li>
+    </ul>
+
+    <h3>¿Qué espera el concurso de tu prototipo?</h3>
+    <ul>
+      <li>Que resuelva <strong>una problemática o necesidad real del entorno</strong>, ligada a los ejes transversales.</li>
+      <li>Que sea <strong>innovador y original</strong>, o que contenga <strong>una mejora significativa</strong> de algo que ya existe, con fundamento científico o comercial.</li>
+      <li>Que esté <strong>en funcionamiento el día de la exhibición</strong>; no basta con que se vea bonito.</li>
+      <li>Que llegue acompañado de su <strong>memoria técnica</strong> (el documento que explica todo el proyecto), un <strong>video</strong> de máximo 4 minutos y un <strong>dummy o maqueta</strong>, de preferencia construida con material reciclable o de reúso.</li>
+    </ul>
+
+    <h3>El ciclo de desarrollo de un prototipo</h3>
+    <p class="soft">Estas etapas son también el mapa de tu semestre; cada guía de esta serie te acompaña en una de ellas.</p>
+    <ol class="ciclo">
+      <li><b>Detectar el problema</b><span>Observar el entorno y elegir una necesidad real y medible (Parte B de esta guía).</span></li>
+      <li><b>Investigar</b><span>¿Ya existe algo parecido? ¿Cómo funciona? ¿Qué principios científicos o técnicos hay detrás?</span></li>
+      <li><b>Diseñar</b><span>Definir objetivos, componentes, diagramas y plan de trabajo antes de comprar o armar nada.</span></li>
+      <li class="loop"><b>Construir</b><span>Armar la primera versión, módulo por módulo, registrando todo en la bitácora.</span></li>
+      <li class="loop"><b>Probar</b><span>Medir, comparar con lo esperado y con usuarios reales; anotar lo que falla.</span></li>
+      <li class="loop"><b>Mejorar</b><span>Corregir el diseño con lo aprendido. Las etapas 4, 5 y 6 se repiten en ciclo las veces que haga falta; eso es prototipar.</span></li>
+      <li><b>Presentar</b><span>Memoria técnica, video, folleto y la exhibición ante el jurado con el prototipo funcionando.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= PARTE B: PROBLEMÁTICA ================= -->
+<section id="parte-b">
+  <div class="wrap">
+    <div class="parte"><span class="letra">B</span><h2>Cómo elegir tu problemática</h2></div>
+
+    <p>Una buena problemática para el concurso cumple tres condiciones:</p>
+    <ul>
+      <li><strong>La vives o la ves de cerca.</strong> En tu escuela, tu casa o tu colonia. Si el problema te toca, lo entiendes mejor y lo defiendes mejor ante el jurado.</li>
+      <li><strong>Puedes atacarla con lo que sabes hasta hoy</strong> y con lo que estés dispuesto a investigar por tu cuenta, con apoyo de tus asesoras.</li>
+      <li><strong>Es medible.</strong> Pregúntate: <em>¿cómo sabré que lo resolví?</em> Si no puedes responder con un dato (litros ahorrados, errores evitados, minutos reducidos, personas atendidas), afina el problema.</li>
+    </ul>
+
+    <div class="nota-azul">
+      <h4>Aprovecha tu Proyecto Aula</h4>
+      <p>En Proyecto Aula se trabaja <strong>un solo proyecto para todas las unidades de aprendizaje</strong>; cada profesor indica qué debe cubrir ese proyecto para evaluarlo en su materia. Pregunta a tus profesores <strong>qué debe incluir el proyecto en cada unidad de aprendizaje</strong> e intenta que tu prototipo del concurso sea ese mismo proyecto: un solo trabajo bien hecho cubre tus evaluaciones y el concurso al mismo tiempo. Coméntalo con tus profesores desde el inicio.</p>
+      <p style="margin-bottom:0"><strong>Una precaución:</strong> la convocatoria descalifica prototipos que ya hayan <strong>ganado</strong> un concurso o certamen institucional (como el certamen de Proyecto Aula de la DEMS o mejores tesis). Presentarlo en clase y usarlo para tu calificación no es problema; haber ganado un certamen institucional con él, sí.</p>
+    </div>
+
+    <h3>Ejercicio del embudo</h3>
+    <p class="soft">Háganlo en equipo, en una hoja, antes de llenar la ficha.</p>
+    <ol class="embudo">
+      <li><strong>Escriban 5 problemas</strong> que vean en su escuela, casa o colonia. Sin filtrar, todos valen.</li>
+      <li><strong>Tachen</strong> los que no puedan atacar con sus conocimientos y materiales actuales.</li>
+      <li>De los que queden, <strong>elijan el que más les importe</strong> como equipo. Ese interés los va a sostener de septiembre a marzo.</li>
+      <li><strong>Escríbanlo en 3 líneas:</strong> qué pasa, a quién le afecta y qué consecuencia tiene.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= PARTE C: OBJETIVOS ================= -->
+<section id="parte-c">
+  <div class="wrap">
+    <div class="parte"><span class="letra">C</span><h2>Cómo se redacta un objetivo</h2></div>
+
+    <p>La convocatoria lo exige: <strong>todo objetivo inicia con un verbo en infinitivo</strong> (terminación <em>-ar, -er, -ir</em>) y debe explicar de manera concreta la acción y el logro a cumplir. Para lograrlo, usa esta fórmula de cuatro partes:</p>
+
+    <div class="leyenda">
+      <span class="chip verbo">1 · Verbo en infinitivo</span>
+      <span class="chip que">2 · ¿Qué?</span>
+      <span class="chip como">3 · ¿Mediante qué?</span>
+      <span class="chip para">4 · ¿Para qué?</span>
+    </div>
+
+    <h3>La fórmula, desarmada con nuestro ejemplo</h3>
+    <p class="soft">El proyecto ejemplo de esta serie de guías es el <strong>Tablero didáctico modular de circuitos básicos</strong>: una maqueta con los circuitos más usados en prototipos escolares, montados y funcionando, con su diagrama y ficha técnica, para que pruebes el circuito que necesitas antes de comprar o armar nada.</p>
+
+    <div class="formula-bloques">
+      <div class="bloque verbo">
+        <span class="rol">1 · VERBO EN INFINITIVO: la acción</span>
+        <span class="texto">Desarrollar</span>
+      </div>
+      <div class="bloque que">
+        <span class="rol">2 · ¿QUÉ?: el producto o resultado</span>
+        <span class="texto">un tablero didáctico modular de circuitos básicos</span>
+      </div>
+      <div class="bloque como">
+        <span class="rol">3 · ¿MEDIANTE QUÉ?: el medio, la tecnología o el método</span>
+        <span class="texto">mediante componentes recuperados y de bajo costo</span>
+      </div>
+      <div class="bloque para">
+        <span class="rol">4 · ¿PARA QUÉ?: el beneficio, quién gana y qué gana</span>
+        <span class="texto">para facilitar la selección y comprensión de circuitos en los proyectos escolares del CECyT</span>
+      </div>
+    </div>
+
+    <div class="objetivo-armado">
+      <span class="titulo">ASÍ QUEDA ARMADO EL OBJETIVO GENERAL</span>
+      <mark class="verbo">Desarrollar</mark> <mark class="que">un tablero didáctico modular de circuitos básicos</mark> <mark class="como">mediante componentes recuperados y de bajo costo</mark>, <mark class="para">para facilitar la selección y comprensión de circuitos en los proyectos escolares del CECyT</mark>.
+    </div>
+
+    <h3>Objetivo general vs. objetivos específicos</h3>
+    <p>El <strong>objetivo general</strong> es la meta final del proyecto: uno solo. Los <strong>objetivos específicos</strong> son los escalones intermedios para llegar a ella: escribe 3 o 4, con la misma fórmula. Un truco que funciona: los específicos suelen coincidir con las <strong>etapas del ciclo del prototipo</strong> (investigar, diseñar, construir, probar) y con las secciones de tu memoria técnica.</p>
+
+    <p class="soft">Los del tablero, con sus partes marcadas:</p>
+    <ol class="esp">
+      <li><mark class="verbo">Identificar</mark> <mark class="que">los circuitos básicos más utilizados en los proyectos escolares</mark> <mark class="como">mediante una encuesta a alumnos y profesores</mark>, <mark class="para">para definir los módulos que integrarán el tablero</mark>.</li>
+      <li><mark class="verbo">Diseñar</mark> <mark class="que">cada módulo con su diagrama y ficha técnica</mark> <mark class="como">mediante software de diseño electrónico</mark>, <mark class="para">para que el usuario comprenda el funcionamiento sin buscar en otras fuentes</mark>.</li>
+      <li><mark class="verbo">Construir</mark> <mark class="que">los módulos del tablero</mark> <mark class="como">mediante componentes recuperados y material de reúso</mark>, <mark class="para">para reducir el costo y el impacto ambiental del prototipo</mark>.</li>
+      <li><mark class="verbo">Evaluar</mark> <mark class="que">el funcionamiento del tablero</mark> <mark class="como">mediante mediciones eléctricas y pruebas con alumnos</mark>, <mark class="para">para verificar que cumple su propósito didáctico</mark>.</li>
+    </ol>
+
+    <h3>Banco de verbos, organizados por etapa del proyecto</h3>
+    <table>
+      <tr><th>Etapa</th><th>Verbos que puedes usar</th></tr>
+      <tr><td><strong>Investigar</strong></td><td>Identificar, Analizar, Investigar, Comparar, Seleccionar, Medir, Observar, Diagnosticar, Recopilar, Determinar, Registrar</td></tr>
+      <tr><td><strong>Diseñar y crear</strong></td><td>Diseñar, Desarrollar, Crear, Elaborar, Modelar, Programar, Proponer, Calcular</td></tr>
+      <tr><td><strong>Construir e implementar</strong></td><td>Construir, Armar, Implementar, Automatizar, Instalar, Integrar, Fabricar, Digitalizar, Ensamblar, Adaptar</td></tr>
+      <tr><td><strong>Probar y mejorar</strong></td><td>Evaluar, Probar, Verificar, Validar, Comprobar, Estimar, Optimizar, Reducir, Demostrar, Corregir</td></tr>
+    </table>
+
+    <h3>Errores comunes que debilitan un objetivo</h3>
+    <table>
+      <tr><th>Error</th><th>Ejemplo y corrección</th></tr>
+      <tr>
+        <td><span class="mal">✗ Es una actividad, no un logro</span></td>
+        <td>“Investigar en internet sobre sensores.” Eso es una tarea de una tarde, no la meta del proyecto.</td>
+      </tr>
+      <tr>
+        <td><span class="mal">✗ No se puede verificar</span></td>
+        <td>“Concientizar a la gente sobre el agua.” ¿Cómo mides la conciencia? Mejor: “Reducir el consumo de agua del riego”.</td>
+      </tr>
+      <tr>
+        <td><span class="mal">✗ Dos verbos mezclados</span></td>
+        <td>“Diseñar y vender un dispositivo…” Elige la meta principal; lo demás son objetivos específicos.</td>
+      </tr>
+      <tr>
+        <td><span class="bien">✓ Prueba final</span></td>
+        <td>¿En marzo podrás decir “sí se logró” o “no se logró” con evidencia? Si sí, es un buen objetivo.</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= PARTE D: EJES ================= -->
+<section id="parte-d">
+  <div class="wrap">
+    <div class="parte"><span class="letra">D</span><h2>Los ejes transversales, con ideas para tu carrera</h2></div>
+
+    <p>Cada prototipo debe ligarse a la <strong>sustentabilidad (obligatoria)</strong> más al menos otro eje que lo describa. Abajo tienes cada eje con ideas realizables en 5.º semestre. Cada idea trae su <strong>objetivo general con la fórmula de colores</strong>, sus <strong>objetivos específicos de ejemplo</strong> (tócalos para verlos) y su <strong>razón de sustentabilidad</strong>, para que veas cómo se justifica.</p>
+
+    <div class="caja guinda">
+      <h4>Sobre los microcontroladores, Arduino y ESP32</h4>
+      <p style="margin-bottom:0">En 5.º semestre es cuando empiezan a ver microcontroladores; antes no habían llevado nada del tema y en 6.º lo profundizarán. Por eso varias ideas mencionan un microcontrolador: pueden ir incluyéndolo conforme avancen en clase. Arduino y ESP32 son plataformas accesibles y con muchísima documentación en español; si ya las conocen o están dispuestos a investigar por su cuenta con el acompañamiento de sus asesoras, adelante. Y si prefieren, varias ideas pueden resolverse con electrónica que ya dominan: temporizador 555, comparadores, relevadores y circuitos básicos. Elegir la tecnología también es parte del diseño.</p>
+    </div>
+
+    <p class="soft" style="margin-bottom:8px">Toca cada eje para abrirlo. Puedes tomar una idea tal cual, adaptarla o proponer la tuya.</p>
+    <p><button type="button" class="btn" onclick="toggleEjes(true)">Abrir todos los ejes</button> <button type="button" class="btn" onclick="toggleEjes(false)">Cerrar todos</button></p>
+
+    <!-- Salud -->
+    <details class="eje">
+      <summary>Salud y alimentación</summary>
+      <div class="eje-cuerpo">
+        <p class="eje-def">Prototipos que cuidan el bienestar físico, mental y social, o mejoran la alimentación.</p>
+
+        <div class="idea">
+          <h5>Monitor de postura</h5>
+          <div class="obj"><mark class="verbo">Construir</mark> <mark class="que">un monitor de postura con alerta vibratoria</mark> <mark class="como">mediante un sensor de inclinación y un microcontrolador</mark>, <mark class="para">para prevenir molestias de espalda en estudiantes que pasan muchas horas sentados</mark>.</div>
+          <details class="ver-esp"><summary>Ver objetivos específicos de ejemplo</summary>
+            <ol>
+              <li><mark class="verbo">Investigar</mark> <mark class="que">los ángulos de inclinación asociados a una mala postura</mark> <mark class="como">mediante fuentes confiables de salud</mark>, <mark class="para">para definir el umbral de la alerta</mark>.</li>
+              <li><mark class="verbo">Construir</mark> <mark class="que">el circuito de detección y vibración</mark> <mark class="como">mediante un sensor de inclinación y un microcontrolador</mark>, <mark class="para">para avisar al usuario en el momento</mark>.</li>
+              <li><mark class="verbo">Probar</mark> <mark class="que">el dispositivo con compañeros durante una semana</mark> <mark class="como">mediante un registro de alertas</mark>, <mark class="para">para evaluar si mejora la postura</mark>.</li>
+            </ol>
+          </details>
+          <div class="sust"><span class="ico">♻</span><span><b>¿Por qué es sustentable?</b> Previene daños a la salud a largo plazo (bienestar sostenido), usa componentes de bajo consumo y su carcasa puede fabricarse con material reciclado.</span></div>
+        </div>
+
+        <div class="idea">
+          <h5>Recordatorio de hidratación</h5>
+          <div class="obj"><mark class="verbo">Diseñar</mark> <mark class="que">un recordatorio de hidratación con señal luminosa</mark> <mark class="como">mediante un circuito temporizador</mark>, <mark class="para">para fomentar el consumo regular de agua y el uso de botella rellenable</mark>.</div>
+          <details class="ver-esp"><summary>Ver objetivos específicos de ejemplo</summary>
+            <ol>
+              <li><mark class="verbo">Determinar</mark> <mark class="que">la frecuencia recomendada de consumo de agua</mark> <mark class="como">mediante fuentes de salud confiables</mark>, <mark class="para">para programar los intervalos del aviso</mark>.</li>
+              <li><mark class="verbo">Armar</mark> <mark class="que">el circuito de aviso luminoso</mark> <mark class="como">mediante un temporizador y LED de bajo consumo</mark>, <mark class="para">para recordar el momento de hidratarse</mark>.</li>
+              <li><mark class="verbo">Evaluar</mark> <mark class="que">el uso del dispositivo con un grupo de alumnos</mark> <mark class="como">mediante una bitácora semanal</mark>, <mark class="para">para medir si aumenta el consumo de agua</mark>.</li>
+            </ol>
+          </details>
+          <div class="sust"><span class="ico">♻</span><span><b>¿Por qué es sustentable?</b> Impulsa la botella rellenable en lugar de botellas desechables: menos plástico de un solo uso en la escuela.</span></div>
+        </div>
+
+        <div class="idea">
+          <h5>Medidor de ruido en aulas</h5>
+          <div class="obj"><mark class="verbo">Implementar</mark> <mark class="que">un medidor de ruido con semáforo visual</mark> <mark class="como">mediante un módulo de micrófono y un microcontrolador</mark>, <mark class="para">para mejorar el ambiente de aprendizaje en las aulas del plantel</mark>.</div>
+          <details class="ver-esp"><summary>Ver objetivos específicos de ejemplo</summary>
+            <ol>
+              <li><mark class="verbo">Medir</mark> <mark class="que">los niveles de ruido típicos en distintas aulas</mark> <mark class="como">mediante una aplicación de referencia</mark>, <mark class="para">para definir los rangos del semáforo</mark>.</li>
+              <li><mark class="verbo">Construir</mark> <mark class="que">el semáforo de ruido</mark> <mark class="como">mediante un módulo de micrófono y LEDs</mark>, <mark class="para">para mostrar el nivel en tiempo real</mark>.</li>
+              <li><mark class="verbo">Probar</mark> <mark class="que">el dispositivo en clase</mark> <mark class="como">mediante registros antes y después de instalarlo</mark>, <mark class="para">para verificar si el ruido disminuye</mark>.</li>
+            </ol>
+          </details>
+          <div class="sust"><span class="ico">♻</span><span><b>¿Por qué es sustentable?</b> Genera un entorno escolar sano y duradero con un consumo eléctrico mínimo; un solo dispositivo sirve a cientos de alumnos durante años.</span></div>
+        </div>
+      </div>
+    </details>
+
+    <!-- Ingeniería -->
+    <details class="eje">
+      <summary>Ingeniería, industria y tecnología</summary>
+      <div class="eje-cuerpo">
+        <p class="eje-def">Aplicar conocimientos técnicos para inventar, mejorar o automatizar procesos y herramientas.</p>
+
+        <div class="idea">
+          <h5>Contador de piezas</h5>
+          <div class="obj"><mark class="verbo">Automatizar</mark> <mark class="que">el conteo de piezas en un proceso de producción escolar</mark> <mark class="como">mediante un sensor infrarrojo y una pantalla</mark>, <mark class="para">para reducir errores de conteo y desperdicio de material</mark>.</div>
+          <details class="ver-esp"><summary>Ver objetivos específicos de ejemplo</summary>
+            <ol>
+              <li><mark class="verbo">Identificar</mark> <mark class="que">los errores de conteo más comunes en el proceso elegido</mark> <mark class="como">mediante observación directa</mark>, <mark class="para">para justificar la automatización</mark>.</li>
+              <li><mark class="verbo">Implementar</mark> <mark class="que">el conteo automático</mark> <mark class="como">mediante un sensor infrarrojo y una pantalla</mark>, <mark class="para">para registrar cada pieza sin intervención manual</mark>.</li>
+              <li><mark class="verbo">Comparar</mark> <mark class="que">el conteo automático contra el manual</mark> <mark class="como">mediante pruebas repetidas</mark>, <mark class="para">para comprobar la reducción de errores</mark>.</li>
+            </ol>
+          </details>
+          <div class="sust"><span class="ico">♻</span><span><b>¿Por qué es sustentable?</b> Menos errores de conteo significa menos material desperdiciado y mejor uso de los recursos del proceso.</span></div>
+        </div>
+
+        <div class="idea">
+          <h5>Control de acceso RFID para el laboratorio</h5>
+          <div class="obj"><mark class="verbo">Implementar</mark> <mark class="que">un control de acceso con tarjetas RFID</mark> <mark class="como">mediante un lector, un microcontrolador y una cerradura eléctrica</mark>, <mark class="para">para proteger el equipo del laboratorio y registrar quién entra</mark>.</div>
+          <details class="ver-esp"><summary>Ver objetivos específicos de ejemplo</summary>
+            <ol>
+              <li><mark class="verbo">Registrar</mark> <mark class="que">las tarjetas de los usuarios autorizados</mark> <mark class="como">mediante el lector RFID</mark>, <mark class="para">para crear la base de usuarios del laboratorio</mark>.</li>
+              <li><mark class="verbo">Construir</mark> <mark class="que">el mecanismo de apertura</mark> <mark class="como">mediante un relevador y una cerradura eléctrica</mark>, <mark class="para">para permitir el paso solo a usuarios válidos</mark>.</li>
+              <li><mark class="verbo">Probar</mark> <mark class="que">el sistema durante una semana</mark> <mark class="como">mediante una bitácora de accesos</mark>, <mark class="para">para verificar su confiabilidad</mark>.</li>
+            </ol>
+          </details>
+          <div class="sust"><span class="ico">♻</span><span><b>¿Por qué es sustentable?</b> Cuidar el equipo alarga su vida útil: menos reposiciones, menos desechos electrónicos y menos gasto para la escuela.</span></div>
+        </div>
+
+        <div class="idea">
+          <h5>Estación de soldadura con control de temperatura</h5>
+          <div class="obj"><mark class="verbo">Construir</mark> <mark class="que">una estación de soldadura con temperatura regulable</mark> <mark class="como">mediante un sensor térmico y control electrónico</mark>, <mark class="para">para evitar daños a los componentes y al cautín durante las prácticas</mark>.</div>
+          <details class="ver-esp"><summary>Ver objetivos específicos de ejemplo</summary>
+            <ol>
+              <li><mark class="verbo">Investigar</mark> <mark class="que">las temperaturas adecuadas para soldar componentes comunes</mark> <mark class="como">mediante sus fichas técnicas</mark>, <mark class="para">para definir los rangos de la estación</mark>.</li>
+              <li><mark class="verbo">Construir</mark> <mark class="que">el control de temperatura</mark> <mark class="como">mediante un sensor térmico y control electrónico de potencia</mark>, <mark class="para">para mantener el cautín en el rango elegido</mark>.</li>
+              <li><mark class="verbo">Evaluar</mark> <mark class="que">la estación en prácticas reales</mark> <mark class="como">mediante mediciones y una encuesta a usuarios</mark>, <mark class="para">para comprobar que evita daños</mark>.</li>
+            </ol>
+          </details>
+          <div class="sust"><span class="ico">♻</span><span><b>¿Por qué es sustentable?</b> La temperatura correcta evita quemar componentes y puntas: menos basura electrónica y menor consumo de energía.</span></div>
+        </div>
+      </div>
+    </details>
+
+    <!-- Educación inclusiva -->
+    <details class="eje">
+      <summary>Educación inclusiva y cultura</summary>
+      <div class="eje-cuerpo">
+        <p class="eje-def">Prototipos para que todos aprendan y participen, sin importar sus condiciones personales, incluyendo compañeros con alguna discapacidad.</p>
+
+        <div class="idea">
+          <h5>Timbre visual para compañeros con discapacidad auditiva</h5>
+          <p class="soft" style="margin-bottom:8px">La idea: un compañero sordo no escucha el timbre de cambio de clase. El dispositivo detecta el sonido del timbre, o se sincroniza con el horario, y hace destellar una lámpara en el aula, avisándole visualmente.</p>
+          <div class="obj"><mark class="verbo">Desarrollar</mark> <mark class="que">un timbre visual con destellos de luz</mark> <mark class="como">mediante un circuito sincronizado con el timbre escolar</mark>, <mark class="para">para que los alumnos con discapacidad auditiva identifiquen los cambios de clase</mark>.</div>
+          <details class="ver-esp"><summary>Ver objetivos específicos de ejemplo</summary>
+            <ol>
+              <li><mark class="verbo">Identificar</mark> <mark class="que">las necesidades del compañero usuario</mark> <mark class="como">mediante una entrevista</mark>, <mark class="para">para definir el tipo y la ubicación de la señal luminosa</mark>.</li>
+              <li><mark class="verbo">Desarrollar</mark> <mark class="que">la detección del timbre</mark> <mark class="como">mediante un micrófono o la sincronización por horario</mark>, <mark class="para">para activar el destello en el momento exacto</mark>.</li>
+              <li><mark class="verbo">Probar</mark> <mark class="que">el timbre visual en el aula</mark> <mark class="como">mediante una semana de uso real</mark>, <mark class="para">para confirmar que el aviso es claro y oportuno</mark>.</li>
+            </ol>
+          </details>
+          <div class="sust"><span class="ico">♻</span><span><b>¿Por qué es sustentable?</b> La inclusión es sostenibilidad social: que nadie quede fuera del entorno escolar. Además es un dispositivo sencillo, duradero y de bajo consumo con LED.</span></div>
+        </div>
+
+        <div class="idea">
+          <h5>Juego de memoria para aprender Morse o braille</h5>
+          <div class="obj"><mark class="verbo">Crear</mark> <mark class="que">un juego electrónico de memoria</mark> <mark class="como">mediante botones, luces y sonidos</mark>, <mark class="para">para facilitar el aprendizaje del código Morse y del braille de forma inclusiva</mark>.</div>
+          <details class="ver-esp"><summary>Ver objetivos específicos de ejemplo</summary>
+            <ol>
+              <li><mark class="verbo">Seleccionar</mark> <mark class="que">los códigos y niveles del juego</mark> <mark class="como">mediante consulta con profesores</mark>, <mark class="para">para adecuarlo al aprendizaje de los usuarios</mark>.</li>
+              <li><mark class="verbo">Construir</mark> <mark class="que">la interfaz de botones, luces y sonidos</mark> <mark class="como">mediante un circuito de control</mark>, <mark class="para">para practicar las secuencias de cada código</mark>.</li>
+              <li><mark class="verbo">Evaluar</mark> <mark class="que">el juego con alumnos</mark> <mark class="como">mediante rondas de prueba</mark>, <mark class="para">para medir cuánto facilita memorizar los códigos</mark>.</li>
+            </ol>
+          </details>
+          <div class="sust"><span class="ico">♻</span><span><b>¿Por qué es sustentable?</b> Es material didáctico que sirve a generaciones de alumnos, en lugar de material impreso que se desecha cada ciclo.</span></div>
+        </div>
+
+        <div class="idea">
+          <h5>Tablero didáctico modular de circuitos básicos ★ (nuestro ejemplo)</h5>
+          <div class="obj"><mark class="verbo">Desarrollar</mark> <mark class="que">un tablero didáctico modular de circuitos básicos</mark> <mark class="como">mediante componentes recuperados y de bajo costo</mark>, <mark class="para">para facilitar la selección y comprensión de circuitos en los proyectos escolares del CECyT</mark>.</div>
+          <p class="soft" style="margin:8px 0 6px">Sus 4 objetivos específicos están desarrollados en la Parte C de esta guía.</p>
+          <div class="sust"><span class="ico">♻</span><span><b>¿Por qué es sustentable?</b> Se construye con componentes rescatados de equipo en desuso y material de reúso; y su propósito mismo ahorra recursos: pruebas el circuito antes de comprar, evitando compras equivocadas y desperdicio. Cuida el ambiente y el gasto familiar.</span></div>
+        </div>
+      </div>
+    </details>
+
+    <!-- Sociedad y economía -->
+    <details class="eje">
+      <summary>Sociedad y economía</summary>
+      <div class="eje-cuerpo">
+        <p class="eje-def">Uso de recursos con prioridad en el interés social: ahorro, orden, convivencia y beneficio común.</p>
+
+        <div class="idea">
+          <h5>Alcancía inteligente</h5>
+          <div class="obj"><mark class="verbo">Construir</mark> <mark class="que">una alcancía inteligente que registre el ahorro acumulado</mark> <mark class="como">mediante un sensor de monedas y una pantalla</mark>, <mark class="para">para fomentar la cultura del ahorro entre los jóvenes</mark>.</div>
+          <details class="ver-esp"><summary>Ver objetivos específicos de ejemplo</summary>
+            <ol>
+              <li><mark class="verbo">Diseñar</mark> <mark class="que">el mecanismo de detección de monedas</mark> <mark class="como">mediante un sensor óptico</mark>, <mark class="para">para registrar cada depósito</mark>.</li>
+              <li><mark class="verbo">Programar</mark> <mark class="que">el conteo y la pantalla</mark> <mark class="como">mediante un circuito de control</mark>, <mark class="para">para mostrar el ahorro acumulado</mark>.</li>
+              <li><mark class="verbo">Probar</mark> <mark class="que">la alcancía con usuarios</mark> <mark class="como">mediante un mes de registro</mark>, <mark class="para">para verificar la precisión y el efecto en el hábito de ahorro</mark>.</li>
+            </ol>
+          </details>
+          <div class="sust"><span class="ico">♻</span><span><b>¿Por qué es sustentable?</b> Fomenta el consumo responsable y el ahorro: la base de la sostenibilidad económica personal y familiar.</span></div>
+        </div>
+
+        <div class="idea">
+          <h5>Sistema de turnos para la cooperativa escolar</h5>
+          <div class="obj"><mark class="verbo">Automatizar</mark> <mark class="que">la asignación de turnos en la cooperativa escolar</mark> <mark class="como">mediante un botón dispensador y una pantalla numérica</mark>, <mark class="para">para ordenar la atención y hacer más justa la fila</mark>.</div>
+          <details class="ver-esp"><summary>Ver objetivos específicos de ejemplo</summary>
+            <ol>
+              <li><mark class="verbo">Observar</mark> <mark class="que">el proceso actual de filas en la cooperativa</mark> <mark class="como">mediante un registro en horas pico</mark>, <mark class="para">para dimensionar el problema</mark>.</li>
+              <li><mark class="verbo">Construir</mark> <mark class="que">el dispensador de turnos</mark> <mark class="como">mediante un botón y una pantalla numérica</mark>, <mark class="para">para asignar el orden de atención</mark>.</li>
+              <li><mark class="verbo">Probar</mark> <mark class="que">el sistema en un receso</mark> <mark class="como">mediante el conteo de tiempos de espera</mark>, <mark class="para">para medir la mejora en el orden</mark>.</li>
+            </ol>
+          </details>
+          <div class="sust"><span class="ico">♻</span><span><b>¿Por qué es sustentable?</b> Reparte con equidad un recurso compartido y elimina los papelitos de turno: cero papel desechado a diario.</span></div>
+        </div>
+      </div>
+    </details>
+
+    <!-- Gestión empresarial -->
+    <details class="eje">
+      <summary>Gestión empresarial</summary>
+      <div class="eje-cuerpo">
+        <p class="eje-def">Mejorar procesos internos de una organización para beneficio de quienes la integran.</p>
+
+        <div class="idea">
+          <h5>Inventario del almacén del laboratorio</h5>
+          <div class="obj"><mark class="verbo">Digitalizar</mark> <mark class="que">el control de inventario del almacén del laboratorio</mark> <mark class="como">mediante un lector de códigos y registro en pantalla</mark>, <mark class="para">para evitar compras duplicadas y pérdida de material</mark>.</div>
+          <details class="ver-esp"><summary>Ver objetivos específicos de ejemplo</summary>
+            <ol>
+              <li><mark class="verbo">Recopilar</mark> <mark class="que">el inventario actual del almacén</mark> <mark class="como">mediante un listado codificado</mark>, <mark class="para">para crear la base de datos inicial</mark>.</li>
+              <li><mark class="verbo">Implementar</mark> <mark class="que">el registro de entradas y salidas</mark> <mark class="como">mediante un lector de códigos y una pantalla</mark>, <mark class="para">para mantener el inventario al día</mark>.</li>
+              <li><mark class="verbo">Evaluar</mark> <mark class="que">el sistema durante un mes</mark> <mark class="como">mediante la comparación con el conteo físico</mark>, <mark class="para">para comprobar su exactitud</mark>.</li>
+            </ol>
+          </details>
+          <div class="sust"><span class="ico">♻</span><span><b>¿Por qué es sustentable?</b> Comprar solo lo necesario y no perder material es sustentabilidad aplicada a la gestión: menos recursos gastados de más.</span></div>
+        </div>
+      </div>
+    </details>
+
+    <!-- Sustentabilidad central -->
+    <details class="eje">
+      <summary>Sustentabilidad como tema central</summary>
+      <div class="eje-cuerpo">
+        <p class="eje-def">Aquí la sustentabilidad no solo es el eje obligatorio: es el propósito mismo del prototipo.</p>
+
+        <div class="idea">
+          <h5>Riego automático</h5>
+          <div class="obj"><mark class="verbo">Automatizar</mark> <mark class="que">el riego de las áreas verdes del plantel</mark> <mark class="como">mediante un sensor de humedad de suelo</mark>, <mark class="para">para reducir el consumo de agua regando solo cuando hace falta</mark>.</div>
+          <details class="ver-esp"><summary>Ver objetivos específicos de ejemplo</summary>
+            <ol>
+              <li><mark class="verbo">Medir</mark> <mark class="que">la humedad adecuada del suelo de las áreas verdes</mark> <mark class="como">mediante un sensor calibrado</mark>, <mark class="para">para definir cuándo debe activarse el riego</mark>.</li>
+              <li><mark class="verbo">Construir</mark> <mark class="que">el sistema de riego automático</mark> <mark class="como">mediante una válvula y un circuito de control</mark>, <mark class="para">para activar el agua solo cuando falte humedad</mark>.</li>
+              <li><mark class="verbo">Comparar</mark> <mark class="que">el consumo de agua con y sin el sistema</mark> <mark class="como">mediante un registro semanal</mark>, <mark class="para">para calcular el ahorro logrado</mark>.</li>
+            </ol>
+          </details>
+          <div class="sust"><span class="ico">♻</span><span><b>¿Por qué es sustentable?</b> Ahorro directo y medible de agua: quizá el ejemplo más claro de todos. Se puede reportar en litros ahorrados.</span></div>
+        </div>
+
+        <div class="idea">
+          <h5>Apagado automático de luces</h5>
+          <div class="obj"><mark class="verbo">Implementar</mark> <mark class="que">el apagado automático de luces en aulas desocupadas</mark> <mark class="como">mediante un sensor de presencia y un relevador</mark>, <mark class="para">para reducir el consumo eléctrico de la escuela</mark>.</div>
+          <details class="ver-esp"><summary>Ver objetivos específicos de ejemplo</summary>
+            <ol>
+              <li><mark class="verbo">Identificar</mark> <mark class="que">las aulas y horarios con luces encendidas sin gente</mark> <mark class="como">mediante observación registrada</mark>, <mark class="para">para justificar el proyecto con datos</mark>.</li>
+              <li><mark class="verbo">Implementar</mark> <mark class="que">el apagado automático</mark> <mark class="como">mediante un sensor de presencia PIR y un relevador</mark>, <mark class="para">para cortar la energía en aulas vacías</mark>.</li>
+              <li><mark class="verbo">Estimar</mark> <mark class="que">el ahorro eléctrico logrado</mark> <mark class="como">mediante el registro de horas apagadas</mark>, <mark class="para">para reportarlo en kWh y en pesos</mark>.</li>
+            </ol>
+          </details>
+          <div class="sust"><span class="ico">♻</span><span><b>¿Por qué es sustentable?</b> Reducción medible de energía eléctrica: se puede estimar en kWh y pesos ahorrados al mes.</span></div>
+        </div>
+
+        <div class="idea">
+          <h5>Medidor de consumo eléctrico de un contacto</h5>
+          <div class="obj"><mark class="verbo">Medir</mark> <mark class="que">el consumo eléctrico de un contacto en tiempo real</mark> <mark class="como">mediante un sensor de corriente y una pantalla</mark>, <mark class="para">para hacer visible el gasto de energía y motivar su reducción</mark>.</div>
+          <details class="ver-esp"><summary>Ver objetivos específicos de ejemplo</summary>
+            <ol>
+              <li><mark class="verbo">Investigar</mark> <mark class="que">el funcionamiento del sensor de corriente</mark> <mark class="como">mediante su ficha técnica</mark>, <mark class="para">para conectarlo con seguridad</mark>.</li>
+              <li><mark class="verbo">Construir</mark> <mark class="que">el medidor con pantalla</mark> <mark class="como">mediante el sensor y un circuito de control</mark>, <mark class="para">para mostrar el consumo en tiempo real</mark>.</li>
+              <li><mark class="verbo">Validar</mark> <mark class="que">las lecturas con distintos aparatos</mark> <mark class="como">mediante la comparación con sus datos de placa</mark>, <mark class="para">para comprobar la precisión del medidor</mark>.</li>
+            </ol>
+          </details>
+          <div class="sust"><span class="ico">♻</span><span><b>¿Por qué es sustentable?</b> Lo que se mide se puede reducir: visibilizar la energía es el primer paso para ahorrarla en casa o en la escuela.</span></div>
+        </div>
+
+        <div class="idea">
+          <h5>Compostero monitoreado</h5>
+          <div class="obj"><mark class="verbo">Monitorear</mark> <mark class="que">la temperatura y humedad de un compostero escolar</mark> <mark class="como">mediante sensores y una pantalla</mark>, <mark class="para">para convertir los residuos orgánicos en composta de manera eficiente</mark>.</div>
+          <details class="ver-esp"><summary>Ver objetivos específicos de ejemplo</summary>
+            <ol>
+              <li><mark class="verbo">Investigar</mark> <mark class="que">los rangos ideales de temperatura y humedad del compostaje</mark> <mark class="como">mediante fuentes confiables</mark>, <mark class="para">para definir los valores a vigilar</mark>.</li>
+              <li><mark class="verbo">Instalar</mark> <mark class="que">los sensores en el compostero</mark> <mark class="como">mediante un circuito con pantalla</mark>, <mark class="para">para monitorear el proceso en todo momento</mark>.</li>
+              <li><mark class="verbo">Evaluar</mark> <mark class="que">la calidad de la composta obtenida</mark> <mark class="como">mediante la comparación con un compostero sin monitoreo</mark>, <mark class="para">para demostrar la mejora del proceso</mark>.</li>
+            </ol>
+          </details>
+          <div class="sust"><span class="ico">♻</span><span><b>¿Por qué es sustentable?</b> Convierte basura orgánica en un recurso útil: un ciclo completo de economía circular dentro del plantel.</span></div>
+        </div>
+      </div>
+    </details>
+
+    <!-- Internacionalización -->
+    <details class="eje">
+      <summary>Internacionalización</summary>
+      <div class="eje-cuerpo">
+        <p class="eje-def">Más que un tipo de proyecto, es un enfoque: mostrar calidad técnica con proyección más allá del plantel.</p>
+        <div class="idea">
+          <h5>¿Cómo se aplica a cualquier proyecto?</h5>
+          <p>Documenta una parte del manual en inglés, compara tu prototipo con estándares o productos internacionales, o usa normas técnicas reconocidas. No cambia tu prototipo: cambia cómo lo presentas y lo respaldas. Puede sumarse como eje adicional a cualquiera de las ideas anteriores.</p>
+        </div>
+      </div>
+    </details>
+
+    <div class="nota-doble">
+      <h4>La sustentabilidad tiene dos niveles; identifica ambos en tu proyecto</h4>
+      <p><strong>Nivel 1, por su construcción:</strong> todo prototipo puede ser sustentable si usa componentes recuperados, material de reúso y tecnología de bajo consumo.</p>
+      <p style="margin-bottom:0"><strong>Nivel 2, por su propósito:</strong> el proyecto es más fuerte cuando además su función misma ahorra recursos, reduce desechos o genera bienestar duradero. En tu ficha, escribe los dos niveles.</p>
+    </div>
+
+    <div class="alerta">
+      <h4>Una advertencia amable sobre el alcance</h4>
+      <p style="margin-bottom:0">Un buen prototipo de concurso es algo que <strong>funciona bien y resuelve algo concreto</strong>, no algo ambicioso a medias. Mejor un medidor de ruido impecable, con pruebas y mediciones, que un “robot asistente” que nunca camina. Recuerda: el día de la exhibición tu prototipo debe estar <strong>en funcionamiento</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTE E: FICHA ================= -->
+<section id="parte-e">
+  <div class="wrap">
+    <div class="parte"><span class="letra">E</span><h2>Ficha de proyecto: trabájala en papel y regístrala en línea</h2></div>
+
+    <p>La ficha impresa es su hoja de trabajo; el registro oficial es el formulario. Así funciona:</p>
+    <ol class="embudo">
+      <li><strong>Descarguen e impriman la ficha</strong> (3 páginas tamaño carta).</li>
+      <li><strong>Trabájenla en equipo</strong> con lo de las Partes B, C y D. Tachen, corrijan y vuelvan a escribir hasta que el objetivo les convenza. Equipos de <strong>cinco integrantes, máximo seis</strong> previa autorización de sus docentes (esto es para cumplir con Proyecto Aula).</li>
+      <li>Cuando la tengan bien definida, <strong>un representante del equipo captura todo en el formulario de registro</strong>. Pide los mismos datos de la ficha, más nombre completo, correo y teléfono de cada integrante.</li>
+      <li>Sus asesoras la revisan en línea y <strong>les regresan observaciones por correo</strong>. Si hay correcciones, las hacen y vuelven a enviar el formulario. Cuando quede aprobada, el proyecto entra al seguimiento semanal.</li>
+    </ol>
+
+    <div class="alerta">
+      <h4>Sobre el número de integrantes en el concurso</h4>
+      <p style="margin-bottom:0">El equipo de cinco o seis es para Proyecto Aula. La convocatoria del concurso solo permite <strong>hasta cuatro integrantes</strong> por prototipo. El proyecto es de todo el equipo y todos trabajan en él; pero si el prototipo se registra en el concurso, el equipo deberá decidir desde ahora quiénes serán los cuatro que aparezcan en el registro. Conviene acordarlo con claridad y por escrito al inicio, para que la forma en que se organizan y reparten el trabajo lo tome en cuenta y no haya sorpresas en marzo.</p>
+    </div>
+
+    <div class="caja guinda">
+      <h4>Descarga la ficha para trabajarla</h4>
+      <p style="margin-bottom:10px"><a class="btn" href="ficha-de-proyecto.pdf" download>Descargar ficha (PDF)</a></p>
+      <p class="soft" style="font-size:.9rem;margin-bottom:0">Incluye: nombre del prototipo, integrantes, problemática, categoría, ejes con su justificación de sustentabilidad, objetivo general y específicos, tecnología a usar, qué debe cubrir el proyecto en cada unidad de aprendizaje y una autoevaluación.</p>
+    </div>
+
+    <div class="nota-azul">
+      <h4>Registra tu proyecto</h4>
+      <p>Solo cuando la ficha esté completa y revisada por el equipo. Tengan la hoja a la mano: van a transcribirla. Se necesita el correo de cada integrante para poder responderles.</p>
+      <p style="margin-bottom:0">
+        <a class="btn" href="https://tally.so/r/LZ2AAG" target="_blank" rel="noopener">Registrar mi proyecto en el formulario</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Guía 1 de la serie de acompañamiento para el Concurso “Premio a los Mejores Prototipos del Nivel Medio Superior”. Elaborada por las asesoras del proyecto para alumnos de 5.º semestre de Técnico en Sistemas Digitales. Próxima guía: estudio de pertinencia y plantilla de la memoria técnica.
+  </div>
+</footer>
+
+<script>
+  function toggleEjes(open){
+    document.querySelectorAll('details.eje, details.ver-esp').forEach(function(d){ d.open = open; });
+  }
+  window.addEventListener('beforeprint', function(){ toggleEjes(true); });
+</script>
+</body>
+</html>
