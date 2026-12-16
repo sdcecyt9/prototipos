@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía 2: Innovación, estado del arte y factibilidad técnica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FDFDFB;
+    --ink:#28222B;
+    --ink-soft:#5C5462;
+    --guinda:#7C1E3F;
+    --guinda-tint:#F6EBEF;
+    --c-verbo:#7C1E3F;   --c-verbo-bg:#F6E7EC;
+    --c-que:#1D4E89;     --c-que-bg:#E7EEF7;
+    --c-como:#2E7D4F;    --c-como-bg:#E7F2EB;
+    --c-para:#B45309;    --c-para-bg:#FBEFDF;
+    --line:#E4E0DC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Archivo',system-ui,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    font-size:16.5px;
+  }
+  .wrap{max-width:740px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Portada ---------- */
+  header{
+    background:var(--guinda);
+    color:#fff;
+    padding:56px 0 48px;
+  }
+  header .kicker{
+    font-variation-settings:'wdth' 110;
+    font-weight:600;font-size:.95rem;color:#E9C7D3;
+    margin-bottom:14px;
+  }
+  header h1{
+    font-variation-settings:'wdth' 118;
+    font-weight:850;
+    font-size:clamp(1.7rem,5.5vw,2.6rem);
+    line-height:1.12;
+    margin-bottom:18px;
+  }
+  header p{max-width:56ch;color:#F3E2E9}
+  header .meta{margin-top:22px;font-size:.9rem;color:#D8AABB}
+
+  /* ---------- Secciones ---------- */
+  section{padding:44px 0 8px}
+  .parte{
+    display:flex;align-items:baseline;gap:14px;
+    border-bottom:3px solid var(--guinda);
+    padding-bottom:10px;margin-bottom:24px;
+  }
+  .parte .letra{
+    font-variation-settings:'wdth' 120;
+    font-weight:850;font-size:2rem;color:var(--guinda);
+  }
+  .parte h2{
+    font-variation-settings:'wdth' 112;
+    font-weight:750;font-size:1.35rem;line-height:1.2;
+  }
+  h3{
+    font-variation-settings:'wdth' 108;
+    font-weight:700;font-size:1.08rem;
+    margin:28px 0 10px;
+  }
+  p{margin-bottom:14px}
+  p.soft{color:var(--ink-soft)}
+  strong{font-weight:700}
+
+  /* ---------- Cajas ---------- */
+  .caja{
+    background:#fff;border:1.5px solid var(--line);
+    border-radius:10px;padding:18px 20px;margin:18px 0;
+  }
+  .caja.guinda{background:var(--guinda-tint);border-color:#E3C4D0}
+  .caja h4{font-weight:700;margin-bottom:8px;font-size:1rem}
+  ul,ol{padding-left:22px;margin-bottom:14px}
+  li{margin-bottom:8px}
+  li::marker{color:var(--guinda);font-weight:700}
+
+  /* ---------- Ciclo del prototipo ---------- */
+  .ciclo{list-style:none;padding:0;margin:20px 0;counter-reset:et}
+  .ciclo{position:relative}
+  .ciclo::before{
+    content:'';position:absolute;left:30px;top:20px;bottom:20px;
+    width:2px;background:var(--line);
+  }
+  .ciclo li{
+    counter-increment:et;
+    position:relative;
+    padding:12px 16px 12px 58px;
+    background:#fff;border:1.5px solid var(--line);
+    border-radius:10px;margin-bottom:12px;
+  }
+  .ciclo li::before{
+    content:counter(et);
+    position:absolute;left:16px;top:14px;
+    width:30px;height:30px;border-radius:50%;
+    background:var(--guinda);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:.95rem;
+  }
+  .ciclo li b{display:block}
+  .ciclo li span{font-size:.93rem;color:var(--ink-soft)}
+  .ciclo li.loop{
+    border-style:dashed;border-color:var(--c-como);
+    background:var(--c-como-bg);
+  }
+  .ciclo li.loop::before{background:var(--c-como)}
+
+  /* ---------- Embudo ---------- */
+  .embudo{list-style:none;padding:0;counter-reset:paso;margin:20px 0}
+  .embudo li{
+    counter-increment:paso;
+    position:relative;
+    padding:14px 16px 14px 58px;
+    background:#fff;border:1.5px solid var(--line);
+    border-radius:10px;margin-bottom:10px;
+  }
+  .embudo li::before{
+    content:counter(paso);
+    position:absolute;left:16px;top:50%;transform:translateY(-50%);
+    width:30px;height:30px;border-radius:50%;
+    background:var(--guinda);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:.95rem;
+  }
+
+  /* ---------- Fórmula del objetivo ---------- */
+  .leyenda{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+  .chip{
+    padding:5px 12px;border-radius:999px;
+    font-weight:700;font-size:.85rem;border:1.5px solid;
+  }
+  .chip.verbo{color:var(--c-verbo);background:var(--c-verbo-bg);border-color:var(--c-verbo)}
+  .chip.que{color:var(--c-que);background:var(--c-que-bg);border-color:var(--c-que)}
+  .chip.como{color:var(--c-como);background:var(--c-como-bg);border-color:var(--c-como)}
+  .chip.para{color:var(--c-para);background:var(--c-para-bg);border-color:var(--c-para)}
+
+  .formula-bloques{display:flex;flex-direction:column;gap:10px;margin:20px 0}
+  .bloque{
+    border-radius:10px;padding:12px 16px;
+    border:1.5px solid;
+  }
+  .bloque .rol{font-size:.78rem;font-weight:800;letter-spacing:.02em;display:block;margin-bottom:2px}
+  .bloque .texto{font-size:1.02rem;font-weight:600}
+  .bloque.verbo{background:var(--c-verbo-bg);border-color:var(--c-verbo)}
+  .bloque.verbo .rol{color:var(--c-verbo)}
+  .bloque.que{background:var(--c-que-bg);border-color:var(--c-que)}
+  .bloque.que .rol{color:var(--c-que)}
+  .bloque.como{background:var(--c-como-bg);border-color:var(--c-como)}
+  .bloque.como .rol{color:var(--c-como)}
+  .bloque.para{background:var(--c-para-bg);border-color:var(--c-para)}
+  .bloque.para .rol{color:var(--c-para)}
+
+  .objetivo-armado{
+    background:#fff;border:2px solid var(--guinda);
+    border-radius:12px;padding:20px 22px;margin:18px 0;
+    font-size:1.08rem;line-height:1.75;font-weight:500;
+  }
+  .objetivo-armado .titulo{
+    display:block;font-size:.8rem;font-weight:800;color:var(--guinda);
+    margin-bottom:8px;
+  }
+  mark{border-radius:5px;padding:1px 5px;font-weight:650;color:inherit}
+  mark.verbo{background:var(--c-verbo-bg);box-shadow:inset 0 -2px 0 var(--c-verbo)}
+  mark.que{background:var(--c-que-bg);box-shadow:inset 0 -2px 0 var(--c-que)}
+  mark.como{background:var(--c-como-bg);box-shadow:inset 0 -2px 0 var(--c-como)}
+  mark.para{background:var(--c-para-bg);box-shadow:inset 0 -2px 0 var(--c-para)}
+
+  /* ---------- Objetivos específicos ---------- */
+  .esp{list-style:none;padding:0;counter-reset:esp;margin:14px 0}
+  .esp li{
+    counter-increment:esp;
+    position:relative;padding:12px 14px 12px 46px;
+    border-left:4px solid var(--guinda);
+    background:#fff;border-radius:0 10px 10px 0;
+    border-top:1.5px solid var(--line);border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);
+    margin-bottom:10px;line-height:1.7;
+  }
+  .esp li::before{
+    content:counter(esp);
+    position:absolute;left:12px;top:14px;
+    width:24px;height:24px;border-radius:6px;
+    background:var(--guinda-tint);color:var(--guinda);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:.85rem;
+  }
+
+  /* ---------- Tablas ---------- */
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem;table-layout:auto}
+  td,th{overflow-wrap:break-word}
+  th,td{border:1.5px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:var(--guinda-tint);color:var(--guinda);font-weight:750}
+  .mal{color:#A33;font-weight:600}
+  .bien{color:var(--c-como);font-weight:600}
+
+  /* ---------- Ejes (details) ---------- */
+  details.eje{
+    border:1.5px solid var(--line);border-radius:12px;
+    margin-bottom:14px;background:#fff;overflow:hidden;
+  }
+  details.eje > summary{
+    cursor:pointer;list-style:none;
+    padding:16px 18px;
+    display:flex;align-items:center;gap:12px;
+    font-variation-settings:'wdth' 108;
+    font-weight:750;font-size:1.05rem;
+  }
+  details.eje > summary::-webkit-details-marker{display:none}
+  details.eje > summary::after{
+    content:'+';margin-left:auto;
+    font-size:1.4rem;font-weight:600;color:var(--guinda);
+    transition:transform .2s;
+  }
+  details.eje[open] > summary::after{transform:rotate(45deg)}
+  details.eje[open] > summary{border-bottom:1.5px solid var(--line);background:var(--guinda-tint)}
+  .eje-cuerpo{padding:16px 18px 6px}
+  .eje-def{color:var(--ink-soft);font-size:.95rem;margin-bottom:16px}
+
+  .idea{
+    border-top:1.5px dashed var(--line);
+    padding:16px 0 10px;
+  }
+  .idea:first-of-type{border-top:none;padding-top:4px}
+  .idea h5{font-weight:750;font-size:1rem;margin-bottom:6px}
+  .idea .obj{
+    background:var(--paper);border:1.5px solid var(--line);
+    border-radius:10px;padding:12px 14px;margin:8px 0;
+    line-height:1.8;font-size:.97rem;
+  }
+  .sust{
+    display:flex;gap:8px;align-items:flex-start;
+    font-size:.92rem;color:var(--ink-soft);
+    margin:8px 0 6px;
+  }
+  .sust .ico{
+    flex:none;margin-top:2px;
+    color:var(--c-como);font-weight:900;
+  }
+  .sust b{color:var(--c-como)}
+
+  details.ver-esp{
+    margin:8px 0 6px;
+    border:1.5px solid var(--line);
+    border-radius:10px;background:var(--paper);
+  }
+  details.ver-esp summary{
+    cursor:pointer;list-style:none;
+    padding:9px 14px;
+    font-weight:700;font-size:.88rem;color:var(--guinda);
+  }
+  details.ver-esp summary::-webkit-details-marker{display:none}
+  details.ver-esp summary::before{content:'▸ ';font-size:.8rem}
+  details.ver-esp[open] summary::before{content:'▾ '}
+  details.ver-esp ol{
+    padding:0 14px 6px 34px;font-size:.92rem;line-height:1.75;
+  }
+  details.ver-esp ol li{margin-bottom:8px}
+
+  .nota-doble{
+    background:var(--c-como-bg);border:1.5px solid var(--c-como);
+    border-radius:12px;padding:18px 20px;margin:22px 0;
+  }
+  .nota-doble h4{color:var(--c-como);margin-bottom:8px}
+
+  .alerta{
+    background:var(--c-para-bg);border:1.5px solid var(--c-para);
+    border-radius:12px;padding:18px 20px;margin:22px 0;
+  }
+  .alerta h4{color:var(--c-para);margin-bottom:8px}
+
+  .nota-azul{
+    background:var(--c-que-bg);border:1.5px solid var(--c-que);
+    border-radius:12px;padding:18px 20px;margin:22px 0;
+  }
+  .nota-azul h4{color:var(--c-que);margin-bottom:8px}
+
+  /* ---------- Ficha ---------- */
+  .ficha{
+    background:#fff;border:2px solid var(--guinda);
+    border-radius:14px;padding:24px 22px;margin:20px 0 30px;
+  }
+  .ficha h3{margin-top:0;color:var(--guinda)}
+  .campo{margin-bottom:18px}
+  .campo label{display:block;font-weight:700;font-size:.95rem;margin-bottom:5px}
+  .campo .hint{display:block;font-weight:400;font-size:.85rem;color:var(--ink-soft);margin-bottom:6px}
+  .linea{border-bottom:1.5px solid var(--ink);height:26px}
+  .lineas-3 .linea{margin-bottom:14px}
+  .cuadro{
+    border:1.5px solid var(--ink);border-radius:8px;
+    min-height:84px;
+  }
+  .check-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+  .check-row .box{
+    flex:none;width:18px;height:18px;border:2px solid var(--ink);
+    border-radius:4px;margin-top:3px;
+  }
+
+  .btn{
+    font:inherit;font-weight:700;font-size:.88rem;
+    padding:7px 14px;border-radius:999px;
+    border:1.5px solid var(--guinda);background:#fff;color:var(--guinda);
+    cursor:pointer;margin-right:6px;
+  }
+  .btn:hover{background:var(--guinda-tint)}
+  a.btn{text-decoration:none;display:inline-block;margin-bottom:6px}
+  .btn:focus-visible{outline:3px solid var(--c-que);outline-offset:2px}
+
+  footer{
+    border-top:1.5px solid var(--line);
+    margin-top:30px;padding:26px 0 40px;
+    font-size:.88rem;color:var(--ink-soft);
+  }
+
+  @media print{
+    header{background:var(--guinda)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    details.eje{page-break-inside:avoid}
+    details.eje > summary::after{display:none}
+  }
+
+  /* ---------- Guía 2: camino de reportes ---------- */
+  .camino{margin:20px 0}
+  .rep{background:#fff;border:1.5px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+  .rep-head{display:flex;align-items:center;gap:12px;padding:14px 16px}
+  .rep-head .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--line);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800}
+  .rep-head b{display:block;font-size:1.02rem}
+  .rep-head span:not(.num):not(.tag){font-size:.86rem;color:var(--ink-soft)}
+  .rep-head .tag{margin-left:auto;flex:none;font-size:.74rem;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--line);color:var(--ink-soft)}
+  .rep-body{padding:0 16px 10px 62px;font-size:.95rem}
+  .rep-body p{margin-bottom:8px}
+  .rep.done .num{background:var(--c-como);color:#fff}
+  .rep.done .tag{background:var(--c-como-bg);color:var(--c-como)}
+  .rep.now{border-color:var(--guinda);border-width:2px;background:var(--guinda-tint)}
+  .rep.now .num{background:var(--guinda);color:#fff}
+  .rep.now .tag{background:var(--guinda);color:#fff}
+  @media (max-width:520px){.rep-body{padding-left:16px}}
+
+  /* ---------- Diagrama a bloques demo ---------- */
+  .bloques-demo{display:flex;align-items:stretch;gap:8px;margin:16px 0;flex-wrap:wrap}
+  .bl{flex:1 1 150px;border:2px solid;border-radius:10px;padding:12px;font-weight:750;text-align:center;font-size:.95rem}
+  .bl small{display:block;font-weight:400;font-size:.8rem;color:var(--ink-soft);margin-top:6px;line-height:1.4}
+  .bl.in{border-color:var(--c-que);background:var(--c-que-bg)}
+  .bl.proc{border-color:var(--guinda);background:var(--guinda-tint)}
+  .bl.out{border-color:var(--c-para);background:var(--c-para-bg)}
+  .flecha-h{align-self:center;font-weight:900;color:var(--ink-soft);font-size:1.3rem}
+  @media (max-width:520px){.bloques-demo{flex-direction:column}.flecha-h{transform:rotate(90deg);text-align:center}}
+
+  /* ---------- Tablas anchas con scroll en móvil ---------- */
+  .tabla-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+  .tabla-scroll table{min-width:720px;margin:0}
+  .tabla-scroll td,.tabla-scroll th{overflow-wrap:normal;word-break:normal}
+  header .meta a{text-decoration:underline}
+  .fase{display:inline-block;font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--c-que-bg);color:var(--c-que);margin:-10px 0 16px}
+  .verde{background:var(--c-como-bg);border-left:4px solid var(--c-como);border-radius:0 10px 10px 0;padding:12px 16px;margin:18px 0;font-size:.95rem}
+  .verde b{color:var(--c-como)}
+  .entrega{border:2px solid var(--guinda);border-radius:12px;margin:22px 0;overflow:hidden;background:#fff}
+  .entrega > .eh{background:var(--guinda);color:#fff;font-weight:800;font-size:.9rem;padding:8px 16px}
+  .entrega > .eb{padding:14px 16px 6px}
+  .entrega dl{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;margin:0 0 8px;font-size:.93rem}
+  .entrega dt{font-weight:700;color:var(--guinda)}
+  .entrega dd{margin:0}
+  @media (max-width:420px){.entrega dl{grid-template-columns:1fr}.entrega dt{margin-top:6px}}
+  details.conv{border:1.5px dashed #9A9A9A;border-radius:10px;background:#F6F6F6;margin:12px 0}
+  details.conv summary{cursor:pointer;list-style:none;padding:9px 14px;font-weight:700;font-size:.88rem;color:#555}
+  details.conv summary::-webkit-details-marker{display:none}
+  details.conv summary::before{content:'▸ ';font-size:.8rem}
+  details.conv[open] summary::before{content:'▾ '}
+  details.conv .cb{padding:0 14px 10px;font-size:.92rem;color:#444}
+  details.conv blockquote{border-left:3px solid #BBB;padding-left:12px;margin:6px 0 10px;font-style:italic;color:#555}
+  table.apa td,table.apa th{overflow-wrap:anywhere}
+  table.apa td:first-child{white-space:nowrap}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">Concurso “Premio a los Mejores Prototipos del Nivel Medio Superior” · Guía 2 de la serie</div>
+    <h1>Qué hace innovador a tu proyecto y cómo justificar la solución que vas a construir</h1>
+    <p>Ya tienen problemática, objetivos y ejes (Guía 1). Ahora toca demostrar tres cosas antes de soldar nada: que <strong>investigaron lo que ya existe</strong>, que <strong>eligieron la mejor solución con criterio</strong> y que <strong>es técnicamente posible construirla</strong>. Eso es el Reporte 2 y, de paso, la mitad de la memoria técnica.</p>
+    <div class="meta">Periodo del Reporte 2: del 15 de diciembre de 2026 al 25 de enero de 2027. Esta guía es larga porque el reporte es largo: no se lee de corrido, cada parte se lee la semana en que se trabaja (vean el mapa de abajo). <a href="index.html" style="color:#F3E2E9">Inicio de la serie</a> · <a href="guia-1-problematica-y-objetivos.html" style="color:#F3E2E9">Guía 1</a></div>
+  </div>
+</header>
+
+<!-- ================= TU PLAN ================= -->
+<section id="inicio" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="nota-doble" style="margin-top:0">
+      <h4>Antes de todo: este reporte, las vacaciones y el equipo</h4>
+      <p>El Reporte 2 es uno de los más cargados del proyecto: investigar, decidir, diseñar y cotizar. Y cae en vacaciones. Las vacaciones son para descansar y estar con la familia, eso no se discute; pero también son la única ventana del semestre sin clases, tareas ni exámenes encima, y eso las convierte en la mejor oportunidad para avanzar con calma en lo que se hace desde casa: leer, buscar, comparar, redactar.</p>
+      <p>No todos tendrán la misma disponibilidad en estas semanas, y está bien. Repártanse el trabajo según quién puede ahora: unos llevan el peso del estado del arte y el sustento teórico en diciembre, otros toman más carga en enero con el diseño y la cotización, y en los siguientes reportes se invierten los papeles. Así se trabaja en equipo: si cada quien hace su parte individual y a tiempo, todos trabajan menos, nadie carga con el proyecto solo y la contribución queda pareja al final. Nombren un responsable por cada parte de la guía (B a H) con esta tabla, cópienla al inicio de la bitácora y repítanla en cada reporte cambiando los nombres; de ahí sale también el Reporte Mensual individual de cada uno.</p>
+      <div class="tabla-scroll"><table>
+        <tr><th>Parte</th><th>Responsable</th><th>Apoya</th><th>Listo el</th></tr>
+        <tr><td>B. Innovación y C. Estado del arte</td><td>______</td><td>______</td><td>3 ene</td></tr>
+        <tr><td>D. Sustento teórico</td><td>______</td><td>______</td><td>3 ene</td></tr>
+        <tr><td>E. Matriz de decisión</td><td>Todo el equipo</td><td>Profa. Margarita</td><td>8 ene</td></tr>
+        <tr><td>F. Factibilidad técnica, compras y pruebas</td><td>______</td><td>______</td><td>20 ene</td></tr>
+        <tr><td>G. Problema, justificación e impacto</td><td>______</td><td>______</td><td>15 ene</td></tr>
+        <tr><td>H. Cronograma, encuesta y bitácora</td><td>______</td><td>______</td><td>20 ene</td></tr>
+        <tr><td>I. Integrar el Avance 2 y cotejo</td><td>______</td><td>Todo el equipo</td><td>22 ene</td></tr>
+      </table></div>
+      <p style="margin-bottom:0"><strong>Lo que se espera al cerrar este reporte, el 25 de enero:</strong> la solución elegida con argumentos, el diseño simulado en Proteus, los componentes <strong>ya comprados y probados uno por uno</strong>, y los primeros módulos en armado. El Reporte 3 es para construir y probar, no para empezar a comprar.</p>
+    </div>
+
+    <div class="caja guinda">
+      <h4>Tu plan para el Reporte 2</h4>
+      <ol style="margin-bottom:0">
+        <li><strong>15 al 18 de diciembre:</strong> lean la Parte A (el camino completo) y repartan entre el equipo la búsqueda del estado del arte (Parte C). Cada quien se lleva 1 o 2 productos a investigar.</li>
+        <li><strong>Vacaciones (21 dic al 1 ene):</strong> no cuentan como horas de servicio, pero es el mejor momento para leer: estado del arte y sustento teórico se hacen desde casa (Partes B, C y D).</li>
+        <li><strong>4 al 13 de enero:</strong> con la profesora Margarita: matriz de decisión, definición del MVP (producto mínimo viable: la versión más pequeña del prototipo que ya funciona), diagrama a bloques, esquemático simulado en Proteus y lista de materiales cotizada, el BOM (Partes E y F). Empiecen la bitácora con fotos.</li>
+        <li><strong>14 al 20 de enero:</strong> compren los componentes del BOM, prueben cada uno antes de soldar (continuidad, voltaje, ganancia del transistor) y empiecen a armar el primer módulo. Cada compra y cada prueba, con foto en la bitácora.</li>
+        <li><strong>18 al 22 de enero:</strong> en paralelo, redacten el Avance 2 completo con la estructura de la Parte I y pásenlo por la lista de cotejo.</li>
+        <li><strong>25 de enero:</strong> entreguen el Avance 2 del equipo y su Reporte Mensual 2 individual de servicio social.</li>
+      </ol>
+    </div>
+
+
+    <div class="caja">
+      <h4>Mapa de la guía: qué parte leer y cuándo</h4>
+      <div class="tabla-scroll"><table>
+        <tr><th>Parte</th><th>Qué sacan de ahí</th><th>Cuándo leerla</th></tr>
+        <tr><td><a href="#parte-a">A. El camino</a></td><td>Los siete reportes y qué entrega cada uno.</td><td>15 a 18 dic, todo el equipo</td></tr>
+        <tr><td><a href="#parte-b">B. Innovación</a></td><td>El párrafo que dice por qué su proyecto es distinto.</td><td>Vacaciones, desde casa</td></tr>
+        <tr><td><a href="#parte-c">C. Estado del arte</a></td><td>Tabla de productos y patentes existentes.</td><td>Vacaciones, repartido entre el equipo</td></tr>
+        <tr><td><a href="#parte-d">D. Sustento teórico</a></td><td>Dos cuartillas con citas y hojas de datos.</td><td>Vacaciones, desde casa</td></tr>
+        <tr><td><a href="#parte-e">E. Matriz de decisión</a></td><td>La solución elegida, con argumentos.</td><td>4 a 8 ene, con la profesora</td></tr>
+        <tr><td><a href="#parte-f">F. Factibilidad técnica</a></td><td>MVP, bloques, esquemático, BOM, riesgos; compras y pruebas.</td><td>8 a 20 ene, con la profesora</td></tr>
+        <tr><td><a href="#parte-g">G. Problema, justificación e impacto</a></td><td>Tres apartados cortos de la memoria.</td><td>11 a 15 ene</td></tr>
+        <tr><td><a href="#parte-h">H. Cronograma, encuesta y bitácora</a></td><td>Gantt, cuestionario, bitácora en marcha.</td><td>11 a 20 ene</td></tr>
+        <tr><td><a href="#parte-i">I. Entrega</a></td><td>Estructura del Avance 2 y lista de cotejo.</td><td>18 a 25 ene</td></tr>
+      </table></div>
+      <p class="soft" style="margin-bottom:0">Cada parte termina con un recuadro “Lo que entregas de esta parte” y un enlace al ejemplo. Si solo tienen cinco minutos, lean ese recuadro. El ejemplo se puede leer en pantalla con índice por apartado, o descargar en PDF para ver el formato real.</p>
+    </div>
+
+    <details class="eje">
+      <summary>Antes de empezar: organicen la carpeta del equipo</summary>
+      <div class="eje-cuerpo">
+        <p>Todo lo que van a producir en este reporte termina en el cuerpo de la memoria, en un anexo o en la bibliografía. Si lo guardan ordenado desde el primer día, en abril no buscan nada. Creen una carpeta compartida en Google Drive con esta estructura y respétenla. <strong>Compartan el enlace de esa carpeta con las asesoras</strong> (permiso de lectura basta) desde que la creen: ahí vamos a revisar su avance durante todo el proyecto, no solo el día de la entrega. Si lo prefieren, abran una cuenta de Google del equipo (por ejemplo, <em>tablero.cecyt9@gmail.com</em>) y que ahí vivan la carpeta, el formulario de la encuesta y la bitácora: así el proyecto no depende del celular ni de la cuenta de un solo integrante.</p>
+        <ul>
+          <li><strong>01_estado_del_arte:</strong> capturas de pantalla con fecha de cada producto, patente y video consultado (nombre del archivo: fecha_fuente.png). Van al anexo G.</li>
+          <li><strong>02_hojas_de_datos:</strong> los PDF de los componentes clave. Se citan en el sustento teórico.</li>
+          <li><strong>03_diseno:</strong> archivos de Proteus (.pdsprj), esquemáticos exportados como imagen, capturas de la simulación. Van a la figura 2 y al anexo B.</li>
+          <li><strong>04_cotizaciones:</strong> capturas o fotos de tickets con fecha. Van al anexo C.</li>
+          <li><strong>05_bitacora:</strong> el documento de bitácora, una subcarpeta de fotos (JPG, máximo 2 MB cada una, nombradas por fecha) y una subcarpeta de videos cortos de pruebas (MP4, 20 a 60 segundos: el multímetro midiendo, el módulo encendiendo). Van al anexo F, a las cinco evidencias fotográficas de la memoria y al video final.</li>
+          <li><strong>06_encuesta:</strong> el cuestionario, el código QR si la aplican en línea y, en el Reporte 3, las respuestas: las hojas escaneadas si fue en papel, o el formulario y el Excel de respuestas si fue digital. Anexo D.</li>
+          <li><strong>07_memoria:</strong> el Avance 2 en Word y un archivo aparte llamado <em>bibliografia.docx</em> donde anotan cada fuente en APA 7 en el momento en que la consultan. Este archivo es el 6.9 de la memoria y crece todo el semestre.</li>
+        </ul>
+        <p style="margin-bottom:0">Regla de oro: <strong>si lo consultaron, va a bibliografia.docx; si lo hicieron, va a la bitácora con foto; si lo compraron o cotizaron, va a cotizaciones.</strong> Nada se queda en el celular de un solo integrante.</p>
+      </div>
+    </details>
+
+    <div class="caja">
+      <h4>El proceso que siguen: Design Thinking</h4>
+      <p>Toda la serie sigue las cinco fases del Design Thinking, el método de diseño centrado en el usuario que usan empresas y universidades para desarrollar productos. Les sirve como mapa: en cada parte de las guías verán una etiqueta azul que dice en qué fase están.</p>
+      <ol style="margin-bottom:0">
+        <li><strong>Empatizar:</strong> entender a quien tiene el problema (Guía 1: problemática vivida de cerca; Guía 2: encuesta rápida y entrevistas; Guía 3: persona y encuesta).</li>
+        <li><strong>Definir:</strong> enunciar el problema con precisión (Guía 1: embudo y objetivos; Guía 2: planteamiento con dato).</li>
+        <li><strong>Idear:</strong> generar alternativas antes de decidir (Guía 2: lluvia de ideas y matriz de decisión).</li>
+        <li><strong>Prototipar:</strong> construir la versión mínima que ya funciona (Guía 2: definir el MVP; Guía 3: construirlo).</li>
+        <li><strong>Evaluar:</strong> probar con usuarios reales y corregir (Guía 3: pruebas; Guía 4: mejoras). Las fases 4 y 5 se repiten en ciclo, como vieron en la Guía 1.</li>
+      </ol>
+    </div>
+
+    <div class="verde" style="margin:18px 0"><b>Hilo verde: la sustentabilidad atraviesa toda la memoria.</b> La convocatoria la hace eje obligatorio, pide un apartado de impacto, prefiere que el dummy (así llama la convocatoria a la maqueta o primera versión física del prototipo) esté construido con material de reúso y habla de “cuidar el ambiente y el gasto familiar”. No es un párrafo al final: es un criterio que entra en cada decisión. Por eso en cada parte de esta guía hay una nota verde como esta que dice qué anotar o decidir pensando en sustentabilidad. Al llegar al apartado de impacto, ya tendrán todo el material.</div>
+
+    <div class="nota-azul">
+      <h4>A dónde van a llegar</h4>
+      <p>Antes de empezar, vean el punto de llegada: este documento muestra cómo se verá la memoria técnica del <strong>tablero didáctico modular de circuitos básicos</strong> al terminar el Reporte 2, apartado por apartado, ya con el formato real. El tablero es el proyecto de ejemplo de las asesoras con el que los venimos guiando desde la Guía 1: no es el proyecto de ningún equipo y no se copia; sirve para ver cómo se ve cada apartado terminado y calibrar extensión, tono y nivel de detalle de su propio Avance 2. A lo largo de esta guía lo van a encontrar varias veces como “Abrir el ejemplo”.</p>
+      <p style="margin-bottom:0">
+        <a class="btn" href="memoria-ejemplo-tablero.html">Leer el ejemplo en pantalla</a>
+        <a class="btn" href="memoria-ejemplo-tablero.pdf" download>PDF con el formato real</a>
+        <a class="btn" href="memoria-ejemplo-tablero.docx" download>Word editable</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTE A: EL CAMINO ================= -->
+<section id="parte-a">
+  <div class="wrap">
+    <div class="parte"><span class="letra">A</span><h2>El camino completo: qué se entrega en cada reporte</h2></div>
+
+    <p>Su servicio social por proyecto tiene siete reportes mensuales. Cada uno produce una parte de la memoria técnica, así que en abril la memoria ya está escrita y no se arma a las carreras. Las horas son 4 diarias, de lunes a viernes, sin vacaciones ni días inhábiles; usen la tabla de fechas que les dimos para el Control de Asistencia. Las fechas de los reportes son las reales de su servicio social; las del concurso (registro, cartas, revisión, resultados, exhibición) son <strong>estimadas a partir de la convocatoria 2026</strong> y se ajustarán en cuanto se publique la de 2027.</p>
+
+    <div class="camino">
+      <div class="rep done">
+        <div class="rep-head"><span class="num">1</span><div><b>Definir el proyecto</b><span>17 nov al 14 dic 2026</span></div><span class="tag">Entregado</span></div>
+        <div class="rep-body">
+          <p><strong>Entregable:</strong> ficha de proyecto y registro en el formulario.</p>
+          <p><strong>Memoria:</strong> 6.3 objetivos, categoría y ejes.</p>
+        </div>
+      </div>
+
+      <div class="rep now">
+        <div class="rep-head"><span class="num">2</span><div><b>Del problema a la solución elegida</b><span>15 dic 2026 al 25 ene 2027 · vacaciones del 21 dic al 1 ene</span></div><span class="tag">Estás aquí</span></div>
+        <div class="rep-body">
+          <p><strong>Entregable:</strong> Avance 2 (esta guía).</p>
+          <p><strong>Actividades:</strong> investigar productos y patentes existentes, leer hojas de datos, redactar sustento teórico, comparar alternativas con matriz de decisión, definir el MVP (producto mínimo viable), dibujar diagrama a bloques y esquemático, cotizar materiales en una lista de materiales (BOM), comprar y probar los componentes, armar los primeros módulos, redactar planteamiento, justificación e impacto, diseñar la encuesta de mercado, abrir la bitácora.</p>
+          <p><strong>Memoria:</strong> 6.2 introducción, 6.4 justificación, 6.5 sustento teórico, 6.6 pertinencia, factibilidad técnica, cronograma e impacto, 6.9 bibliografía (inicia).</p>
+        </div>
+      </div>
+
+      <div class="rep">
+        <div class="rep-head"><span class="num">3</span><div><b>Construir, probar y costear</b><span>26 ene al 22 feb 2027</span></div></div>
+        <div class="rep-body">
+          <p><strong>Entregable:</strong> dummy (maqueta funcional) o prototipo funcionando en su primera versión, más Avance 3.</p>
+          <p><strong>Actividades:</strong> terminar de armar módulo por módulo con foto en bitácora (comprar solo lo que falte), medir y registrar pruebas (valor esperado vs medido), aplicar la encuesta de mercado a 30 personas o más, llenar las tablas de factibilidad económica y financiera con los precios reales, calcular precio de venta y recuperación.</p>
+          <p><strong>Memoria:</strong> 6.6 estudio de mercado, factibilidad económica y financiera, pruebas; 6.7 análisis de resultados.</p>
+        </div>
+      </div>
+
+      <div class="rep">
+        <div class="rep-head"><span class="num">4</span><div><b>Cerrar la memoria y registrar</b><span>23 feb al 5 abr 2027 · Semana Santa del 22 mar al 2 abr</span></div></div>
+        <div class="rep-body">
+          <p><strong>Entregable:</strong> prototipo terminado (en PCB si la categoría lo exige), memoria técnica completa, video de máximo 4 minutos, folleto o tríptico, instructivo y cartas de originalidad firmadas.</p>
+          <p><strong>Actividades:</strong> correcciones del prototipo, redactar resumen y conclusión, cerrar bibliografía, grabar y editar el video (todo grabado por ustedes, nada generado con IA), registrar en la plataforma del concurso en cuanto abra (en 2026 abrió el 9 de marzo; confirmen la fecha 2027 en la convocatoria).</p>
+          <p><strong>Memoria:</strong> 6.1 resumen, 6.8 conclusión, 6.9 bibliografía final, 6.10 instructivo.</p>
+        </div>
+      </div>
+
+      <div class="rep">
+        <div class="rep-head"><span class="num">5</span><div><b>Validación y correcciones</b><span>6 al 30 abr 2027</span></div></div>
+        <div class="rep-body">
+          <p><strong>Actividades:</strong> entregar las cartas de originalidad firmadas (en 2026 se entregaron del 17 al 20 de abril), atender observaciones de la revisión de la DEMS, ajustar memoria y prototipo, y empezar a ensayar la exposición: máximo 8 minutos, todos los integrantes, con el prototipo funcionando y respondiendo las preguntas del elevator pitch (quiénes son, quiénes son sus clientes, por qué su proyecto, cuál es el objetivo, qué necesidad cubre, por qué resulta atractivo).</p>
+        </div>
+      </div>
+
+      <div class="rep">
+        <div class="rep-head"><span class="num">6</span><div><b>Revisión de la DEMS y evaluación del jurado</b><span>3 al 28 may 2027</span></div></div>
+        <div class="rep-body">
+          <p><strong>Actividades:</strong> en 2026 la DEMS revisó las memorias del 20 de abril al 12 de mayo (solo pasan las que cumplen al 100% los requisitos) y el jurado evaluó del 20 de mayo al 8 de junio. En este periodo: correcciones, ensayos de la exposición con cronómetro y sesión de preguntas, diseño del póster del stand según lineamientos de la DEMS.</p>
+        </div>
+      </div>
+
+      <div class="rep">
+        <div class="rep-head"><span class="num">7</span><div><b>Cierre</b><span>31 may al 17 jun 2027</span></div></div>
+        <div class="rep-body">
+          <p><strong>Actividades:</strong> en 2026 los resultados se publicaron el 10 de junio y la exhibición fue el 19 de junio, de 9:00 a 18:00. Exhibición del concurso con el prototipo funcionando y coincidiendo con la memoria (si son finalistas) y, para todos los equipos, presentación en Expobatiz 2027; informe final del proyecto, entrega del prototipo y la memoria para Proyecto Aula, organización de evidencias, reporte final de servicio social.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="caja">
+      <h4>Qué revisan y qué califican</h4>
+      <p>Hay dos filtros distintos. Primero la <strong>DEMS valida</strong> que la memoria cumpla al 100% los requisitos de la convocatoria: apartados completos, formato, extensiones, imágenes del propio prototipo, ortografía y redacción. Es un filtro de forma: una memoria brillante con un apartado faltante no pasa. Después el <strong>jurado evalúa</strong> contenido, innovación, conocimientos técnicos y competencias, y decide quién va a exhibición. Por eso esta guía insiste tanto en la forma: es el boleto de entrada.</p>
+    </div>
+
+    <div class="nota-azul">
+      <h4>Un solo esfuerzo, tres usos</h4>
+      <p>Recuerden los dos compromisos del servicio social: todos los equipos se registran en el Concurso de Prototipos 2027 (primera evidencia) y todos presentan su prototipo en Expobatiz 2027 aunque no sean finalistas (segunda evidencia, la que cierra el reporte global).</p>
+      <p>Lo que escriban en cada avance es a la vez la memoria técnica del concurso, el proyecto de sus unidades de aprendizaje (Proyecto Aula) y la evidencia de su servicio social. Por eso conviene hacerlo bien a la primera y en el formato de la memoria (Arial 11, títulos en negritas Arial 12, interlineado sencillo, justificado).</p>
+      <p style="margin-bottom:0">Dicho en ganancias concretas: con el mismo trabajo liberan las 480 horas de servicio social, entregan el proyecto de todas sus unidades de aprendizaje del semestre, se quedan con una memoria técnica que puede ser la base de su tesina o de su carpeta para el nivel superior, y con una constancia de participación en un concurso institucional. Un proyecto, cuatro resultados.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTE B: INNOVACIÓN ================= -->
+<section id="parte-b">
+  <div class="wrap">
+    <div class="parte"><span class="letra">B</span><h2>Qué hace innovador a un proyecto</h2></div>
+    <span class="fase">Fase de Design Thinking: Definir (qué nos hace distintos)</span>
+
+    <p>La convocatoria marca el <strong>grado de innovación como prioridad</strong> del jurado y define dos cosas distintas:</p>
+    <ul>
+      <li><strong>Invención:</strong> un producto o proceso que no existía.</li>
+      <li><strong>Innovación:</strong> la creación <em>o modificación</em> de un producto y su introducción en un mercado. Debe tener novedades significativas respecto a lo que ya se encuentra en el mercado.</li>
+    </ul>
+    <p>La buena noticia: <strong>no necesitan inventar nada</strong>. Casi todos los prototipos ganadores son innovaciones: toman algo que existe y lo mejoran, lo abaratan, lo adaptan a un contexto nuevo o lo combinan de una forma que nadie había hecho. Lo que sí necesitan es poder <strong>decir con precisión en qué es distinto</strong>, y eso solo se sabe después de investigar lo que ya hay.</p>
+
+    <h3>Cuatro tipos de innovación</h3>
+    <div class="tabla-scroll"><table>
+      <tr><th>Tipo</th><th>Qué cambia</th><th>Ejemplo con el tablero</th></tr>
+      <tr><td><strong>De producto</strong></td><td>El objeto en sí: nuevas funciones, materiales, tamaño, precio.</td><td>Módulos de circuitos ya montados y probados, con ficha técnica en español.</td></tr>
+      <tr><td><strong>De proceso</strong></td><td>Cómo se fabrica o cómo se usa.</td><td>Construido con componentes recuperados de equipo en desuso: el proceso de fabricación recicla.</td></tr>
+      <tr><td><strong>De mercado</strong></td><td>A quién llega o cómo llega.</td><td>Pensado para alumnos de CECyT, un público que los entrenadores comerciales (caros y universitarios) no atienden.</td></tr>
+      <tr><td><strong>De modelo de negocio</strong></td><td>Cómo se paga o se sostiene.</td><td>Se vende a la cooperativa o se presta en el laboratorio; una unidad sirve a cientos de alumnos.</td></tr>
+    </table></div>
+
+    <h3>Tres grados de innovación</h3>
+    <ol>
+      <li><strong>Nuevo:</strong> no existe algo que haga esto. Raro y difícil de demostrar.</li>
+      <li><strong>Mejora significativa:</strong> existe, pero el suyo lo hace mejor, más barato, más seguro o más sencillo, y pueden medir la diferencia.</li>
+      <li><strong>Adaptación a un contexto:</strong> existe en otro lugar o para otro público, y ustedes lo traen a su escuela, colonia o comunidad resolviendo un problema concreto de ahí.</li>
+    </ol>
+    <p>Los grados 2 y 3 son perfectamente válidos y son donde están la mayoría de los proyectos de nivel medio superior. Lo que descalifica no es el grado, sino <strong>no saber cuál es</strong>.</p>
+
+    <div class="verde"><b>Hilo verde.</b> La sustentabilidad puede <em>ser</em> la innovación: hacer con material recuperado y a una fracción del costo algo que solo existía caro y nuevo es una innovación de proceso y de mercado. Si su diferencia frente a la competencia incluye menor consumo, mayor durabilidad, reparabilidad o reúso, díganlo en el párrafo de innovación con el dato.</div>
+    <div class="objetivo-armado">
+      <span class="titulo">LA PRUEBA DEL JUEZ</span>
+      Imaginen que un juez les dice: <em>“Esto ya se vende en Steren por 400 pesos. ¿En qué es distinto el suyo?”</em> Si pueden contestar en dos oraciones, con datos (precio, función, público, material), tienen innovación. Si la respuesta es “pues... es parecido”, todavía no. Toda la Parte C sirve para construir esa respuesta.
+    </div>
+
+    <details class="conv">
+      <summary>Qué dice la convocatoria sobre innovación</summary>
+      <div class="cb"><blockquote>Grado de innovación (prioridad). Presenta la introducción de un nuevo producto, tecnología, servicio, un nuevo mercado, métodos de producción o modelos de negocios; o bien, describe las mejoras al diseño de un producto o modelo ya existente [...] deben justificarse, la razón de por qué se considera innovador.</blockquote><p style="margin-bottom:0">Y en las definiciones: el prototipo debe haber sido creado por el estudiante o contar con novedades significativas respecto a lo que ya se encuentra en el mercado.</p></div>
+    </details>
+    <div class="caja">
+      <h4>Respuesta del tablero a la prueba del juez</h4>
+      <p style="margin-bottom:0">“Los kits comerciales traen componentes sueltos y manuales en inglés enfocados a programar; el alumno tiene que armar cada circuito y no sabe si funciona. Nuestro tablero trae los ocho circuitos que más piden los proyectos del CECyT <strong>ya montados, probados y con ficha en español</strong>, para que el alumno los pruebe antes de comprar. Cuesta menos de la cuarta parte porque usa componentes recuperados, y un solo tablero sirve a todo un grupo.”</p>
+    </div>
+    <div class="entrega">
+      <div class="eh">Lo que entregas de esta parte</div>
+      <div class="eb">
+        <dl>
+          <dt>Forma</dt><dd>Un párrafo titulado “Grado de innovación”, al final del estudio de pertinencia, dentro de 6.6.</dd>
+          <dt>Extensión</dt><dd>Cinco a ocho líneas: tipo de innovación, grado, y la diferencia concreta con lo que existe (producto, precio, público, material).</dd>
+          <dt>En el ejemplo</dt><dd>Página del estudio de pertinencia, subtítulo “Grado de innovación”. <a href="memoria-ejemplo-tablero.html#grado-de-innovacion">Abrir el ejemplo en ese apartado</a></dd>
+          <dt>Qué guardar</dt><dd>Nada adicional: se alimenta de las capturas y fuentes del estado del arte (Parte C).</dd>
+        </dl>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= PARTE C: ESTADO DEL ARTE ================= -->
+<section id="parte-c">
+  <div class="wrap">
+    <div class="parte"><span class="letra">C</span><h2>Estado del arte: el estudio de pertinencia paso a paso</h2></div>
+    <span class="fase">Fase de Design Thinking: Empatizar y Definir (qué existe y qué le falta al usuario)</span>
+
+    <p>La convocatoria lo llama <strong>estudio de pertinencia</strong>: investigar si el producto ya existe, si hay uno similar o si hay patentes. En la universidad se le llama estado del arte. Es lo mismo: <strong>saber qué hay antes de construir</strong>. Sirve para tres cosas: demostrar innovación (Parte B), escribir los antecedentes de la introducción (6.2) y no perder tiempo resolviendo algo que ya está resuelto.</p>
+
+    <details class="conv">
+      <summary>Qué dice la convocatoria sobre el estudio de pertinencia</summary>
+      <div class="cb"><blockquote>Estudios de pertinencia. Investigación previa del prototipo que se desarrollará, si existe el producto, si hay uno similar, o patentes existentes del prototipo que se va a crear.</blockquote><p style="margin-bottom:0">No fija extensión ni formato; la práctica es un párrafo de cómo buscaron, una tabla de hallazgos, un párrafo de patentes y el párrafo de innovación. La introducción (6.2) además pide “antecedentes locales, nacionales e internacionales”, que salen de esta misma búsqueda.</p></div>
+    </details>
+    <h3>Dónde buscar</h3>
+    <div class="tabla-scroll"><table>
+      <tr><th>Fuente</th><th>Qué encuentras</th><th>Cómo</th></tr>
+      <tr><td><strong>Tiendas en línea</strong> (Mercado Libre, Amazon, Steren, AG Electrónica)</td><td>Productos comerciales, precios reales, opiniones de usuarios.</td><td>Busquen el producto como lo buscaría un cliente. Guarden liga, precio y captura de pantalla.</td></tr>
+      <tr><td><strong>Google Patents</strong> (<a href="https://patents.google.com" target="_blank" rel="noopener">patents.google.com</a>)</td><td>Patentes de todo el mundo, en español e inglés.</td><td>Palabras clave en inglés dan más resultados. Anoten número de patente, título, año y en una línea qué protege.</td></tr>
+      <tr><td><strong>IMPI</strong> (buscador de patentes del Instituto Mexicano de la Propiedad Industrial)</td><td>Patentes y modelos de utilidad registrados en México.</td><td>Busquen por palabras clave en español. Si hay algo registrado en México, el jurado lo valora mucho que lo hayan encontrado.</td></tr>
+      <tr><td><strong>Google Académico</strong> (scholar.google.com)</td><td>Artículos y tesis con proyectos parecidos.</td><td>Sirve para el sustento teórico y para ver cómo otros midieron resultados.</td></tr>
+      <tr><td><strong>Proyectos escolares</strong> (YouTube, GitHub, Instructables, Hackster)</td><td>Prototipos de otros estudiantes y aficionados.</td><td>Son competencia directa en “ya existe”; revisen qué les faltó y qué pueden hacer mejor.</td></tr>
+    </table></div>
+
+    <h3>Con qué palabras buscar</h3>
+    <p>Hagan una lista de 6 a 10 términos: el nombre de su producto, sus sinónimos, el problema que resuelve y la función principal, en español e inglés. Para el tablero: <em>tablero didáctico de electrónica, entrenador de electrónica, electronics trainer, electronics learning kit, circuit training board, módulos de circuitos para enseñanza, kit de electrónica básica</em>. Cada término se busca en cada fuente; lo que se repite mucho es lo que ya está saturado, lo que no aparece es su oportunidad.</p>
+
+    <h3>Cómo buscar patentes, paso a paso</h3>
+    <p>Dos buscadores, uno mexicano y uno mundial. Abran cada uno cuando les toque hacer la búsqueda; con el tablero como ejemplo en ambos.</p>
+    <details class="eje">
+      <summary>En el IMPI (SIGA): seis pasos</summary>
+      <div class="eje-cuerpo">
+    <p>El IMPI (Instituto Mexicano de la Propiedad Industrial) es la oficina de patentes de México. Su buscador público se llama SIGA. Así se hace la búsqueda, con el tablero como ejemplo:</p>
+    <ol class="embudo">
+      <li>Entren a <strong><a href="https://siga.impi.gob.mx" target="_blank" rel="noopener">siga.impi.gob.mx</a></strong> y elijan <strong>Búsqueda simple</strong>.</li>
+      <li>En <strong>Área</strong> seleccionen <strong>Patentes</strong> (incluye patentes, modelos de utilidad y diseños industriales).</li>
+      <li>En el tipo de coincidencia elijan <strong>“Alguna de las palabras”</strong> para la primera pasada (más resultados) y <strong>“Todas las palabras”</strong> para afinar.</li>
+      <li>Escriban sus términos en español: <em>tablero didáctico electrónica</em>, luego <em>entrenador electrónica módulos</em>, luego <em>kit enseñanza circuitos</em>. Una búsqueda por término.</li>
+      <li>Revisen título y resumen de los resultados. Si alguno se parece, anoten <strong>número de expediente o de patente, título, titular y año</strong>, y en una línea qué protege.</li>
+      <li>Si no aparece nada parecido, también se reporta: “Con los términos X, Y y Z no se encontraron registros similares en el IMPI (consulta del [fecha])”. Guarden captura de pantalla.</li>
+    </ol>
+    <p class="soft">El IMPI también tiene el portal <strong><a href="https://patenteslibres.impi.gob.mx" target="_blank" rel="noopener">patenteslibres.impi.gob.mx</a></strong>, con patentes que ya son de dominio público: ahí pueden encontrar soluciones técnicas que es legal reutilizar en su diseño, y eso también se cita.</p>
+      </div>
+    </details>
+    <details class="eje">
+      <summary>En Google Patents: cuatro pasos</summary>
+      <div class="eje-cuerpo">
+    <ol class="embudo">
+      <li>Entren a <strong><a href="https://patents.google.com" target="_blank" rel="noopener">patents.google.com</a></strong> y escriban los términos <strong>en inglés</strong>: <em>electronics trainer board</em>, <em>modular circuit training kit</em>, <em>educational electronics module</em>.</li>
+      <li>Abran los 3 a 5 resultados más parecidos y lean solo el <strong>resumen (Abstract)</strong> y las <strong>figuras</strong>; no necesitan leer las reivindicaciones completas.</li>
+      <li>Anoten número de patente (por ejemplo US1234567B2), título, año y qué hace. Copien la liga.</li>
+      <li>Pregúntense: ¿lo que protege esta patente es lo mismo que vamos a hacer, o solo se parece? Normalmente solo se parece, y la diferencia es su innovación.</li>
+    </ol>
+      </div>
+    </details>
+
+    <details class="eje">
+      <summary>Si tu proyecto fuera el medidor de ruido en aulas (ejemplo de la Guía 1)</summary>
+      <div class="eje-cuerpo">
+        <p><strong>Términos:</strong> español: <em>medidor de ruido aula, semáforo de ruido, indicador nivel sonoro escuela</em>; inglés: <em>classroom noise meter, noise level indicator traffic light, sound level warning device</em>.</p>
+        <p><strong>Qué van a encontrar:</strong> semáforos de ruido comerciales para salones (entre $1,500 y $4,000 MXN importados), apps gratuitas de decibelímetro para celular, y varios proyectos de Arduino en YouTube e Instructables. En Google Patents hay patentes de indicadores visuales de nivel sonoro, casi todas de dispositivos industriales.</p>
+        <p><strong>La diferencia que podrían defender:</strong> costo menor a $400, fijo en el aula (la app depende del celular de alguien), con registro de cuántas veces se pasó del límite por clase, y calibrado con el ruido real de su plantel.</p>
+        <p style="margin-bottom:0"><strong>Fila de su tabla de pertinencia:</strong> Semáforo de ruido comercial | tienda en línea, [liga] | enciende luz roja al superar un umbral | ~$2,500 | importado, sin registro de eventos, umbral fijo | nuestro: &lt;$400, registra eventos, umbral ajustable por el profesor.</p>
+      </div>
+    </details>
+
+    <div class="verde"><b>Hilo verde.</b> Al revisar cada producto de la competencia, anoten también cuatro cosas: de qué está hecho, cuánto consume, cuánto dura y si se puede reparar. Esas cuatro columnas mentales les dan diferencias que casi nadie reporta y alimentan directo el apartado de impacto.</div>
+    <h3>Qué anotar de cada hallazgo</h3>
+    <p>Mínimo <strong>cuatro productos o proyectos</strong> y <strong>una búsqueda de patentes</strong> (aunque el resultado sea “no se encontraron patentes con estos términos”, eso también se reporta). Usen esta tabla:</p>
+
+    <div class="tabla-scroll">
+    <table>
+      <tr><th>Producto o proyecto</th><th>Dónde (fuente y liga)</th><th>Qué hace</th><th>Precio</th><th>Limitación que encontramos</th><th>En qué se diferencia el nuestro</th></tr>
+      <tr><td>Kit de inicio Arduino (oficial)</td><td>Tienda en línea, [liga]</td><td>Componentes sueltos y 15 proyectos guiados para aprender a programar.</td><td>~$2,200 MXN*</td><td>Manual en inglés, enfocado a programación, el alumno arma todo y no sabe si falló el circuito o el código.</td><td>Circuitos ya montados y probados; se prueba el circuito sin programar.</td></tr>
+      <tr><td>Entrenador de electrónica de laboratorio</td><td>Distribuidor de equipo didáctico, [liga]</td><td>Mesa con fuente, generador y módulos fijos.</td><td>$8,000 MXN o más*</td><td>Precio, tamaño, orientado a universidad; no es portátil ni para proyectos escolares.</td><td>Portátil, menos de $600, con los circuitos que piden los proyectos del CECyT.</td></tr>
+      <tr><td>Tutoriales de circuitos en YouTube</td><td>YouTube, [canal y liga]</td><td>Videos de cómo armar circuitos básicos.</td><td>Gratis</td><td>Dispersos, muchos sin diagrama ni valores, no se puede probar físicamente antes de comprar.</td><td>El alumno toca, mide y ve el circuito funcionando antes de comprar.</td></tr>
+      <tr><td>Simulación en Proteus (la que ya usan)</td><td>labcenter.com</td><td>Simula el circuito en la computadora antes de armarlo.</td><td>Licencia del laboratorio</td><td>No hay manejo real de componentes ni medición con multímetro; los componentes reales se comportan distinto (tolerancias, calentamiento, fuentes imperfectas).</td><td>Componentes reales, medición real, fichas técnicas reales. La simulación es complemento, no sustituto.</td></tr>
+      <tr><td>Búsqueda de patentes</td><td>Google Patents e IMPI, términos: “electronics trainer”, “tablero didáctico electrónica”</td><td colspan="4">Se encontraron patentes de entrenadores modulares de electrónica (anotar número y año de 1 o 2), todas de equipo de laboratorio de alto costo. No se encontró registro de un tablero de bajo costo con componentes recuperados orientado a bachillerato.</td></tr>
+    </table>
+    </div>
+    <p class="soft" style="font-size:.88rem">*Precios de referencia aproximados para el ejemplo; cada equipo anota el precio real que encontró y la fecha de consulta.</p>
+
+    <h3>El párrafo que cierra: grado de innovación</h3>
+    <p>Después de la tabla escriban <strong>un solo párrafo</strong> que diga: qué tipo de innovación es (Parte B), qué grado, y la diferencia concreta con lo que existe. Ejemplo del tablero:</p>
+    <div class="caja">
+      <p style="margin-bottom:0">“El tablero didáctico modular es una <strong>innovación de producto y de mercado, de grado mejora significativa</strong>. Existen kits y entrenadores de electrónica, pero ninguno de los encontrados combina circuitos ya montados y probados, fichas en español, selección de circuitos según los proyectos del CECyT y un costo menor a $600 gracias al uso de componentes recuperados. Los entrenadores comerciales con módulos montados cuestan más de $8,000 y están dirigidos a laboratorios universitarios; los kits económicos exigen que el alumno arme cada circuito sin garantía de funcionamiento. No se encontraron patentes ni registros en el IMPI de un producto con estas características para nivel medio superior.”</p>
+    </div>
+
+    <div class="entrega">
+      <div class="eh">Lo que entregas de esta parte</div>
+      <div class="eb">
+        <dl>
+          <dt>Forma</dt><dd>Dentro de 6.6: un párrafo de método (dónde y con qué términos buscaron), la tabla de pertinencia, un párrafo de patentes y el párrafo de innovación. Cada fuente citada en el texto y en la bibliografía 6.9.</dd>
+          <dt>Extensión</dt><dd>Media a una cuartilla con la tabla. La tabla: 4 a 5 filas, 3 columnas (producto y fuente, qué ofrece y precio, diferencia con el nuestro).</dd>
+          <dt>En el ejemplo</dt><dd>Tabla 2 y los párrafos que la rodean; las entradas correspondientes en 6.9. <a href="memoria-ejemplo-tablero.html#estudio-de-pertinencia">Abrir el ejemplo en ese apartado</a></dd>
+          <dt>Qué guardar</dt><dd>Capturas con fecha en 01_estado_del_arte (anexo G) y cada fuente en bibliografia.docx el mismo día. Anoten también los antecedentes en tres niveles para la introducción: qué existe en su plantel o colonia (local), en México (nacional) y fuera (internacional).</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="alerta">
+      <h4>Lo que el jurado sí revisa</h4>
+      <p>Que las ligas existan, que los precios sean creíbles y que las diferencias sean verificables. No inventen productos ni exageren precios de la competencia: el jurado también sabe buscar en Mercado Libre.</p>
+      <p style="margin-bottom:0"><strong>Evidencia y referencia son dos cosas.</strong> Cada producto, patente o video que mencionen se cita en el texto (organización o autor, año) y se escribe completo en la bibliografía en APA 7: eso es lo que el jurado ve. Las capturas de pantalla con fecha son evidencia de que hicieron la búsqueda: se guardan en la carpeta del equipo y van a un anexo, no al cuerpo. En el ejemplo de la memoria están las dos cosas: las citas en el estudio de pertinencia y sus entradas en la bibliografía, incluidas dos patentes reales.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTE D: SUSTENTO TEÓRICO ================= -->
+<section id="parte-d">
+  <div class="wrap">
+    <div class="parte"><span class="letra">D</span><h2>Sustento teórico sin divagar</h2></div>
+    <span class="fase">Fase de Design Thinking: Definir (con qué principios se resuelve)</span>
+
+    <p>La convocatoria pide los principios científicos y tecnológicos en que se basa la propuesta, en <strong>máximo dos cuartillas</strong>. El error típico es escribir la historia de la electrónica. La regla es una sola:</p>
+
+    <div class="objetivo-armado">
+      <span class="titulo">LA REGLA</span>
+      Solo entra lo que <strong>tu circuito usa</strong>. Si tu prototipo no tiene motor, no expliques motores. Si un juez pregunta “¿y esto por qué funciona?”, el sustento teórico es la respuesta, nada más.
+    </div>
+
+    <h3>Cómo armarlo en cuatro pasos</h3>
+    <ol class="embudo">
+      <li><strong>Listen los componentes clave</strong> de su diagrama a bloques (Parte F): sensor principal, control, actuador, alimentación. Normalmente son 3 a 5.</li>
+      <li><strong>Para cada uno, un párrafo:</strong> qué principio físico usa, cómo se conecta, qué fórmula o valor lo gobierna. Con un diagrama o una fórmula cuando ayude.</li>
+      <li><strong>Lean y citen la hoja de datos</strong> (datasheet) de cada componente clave. Es la fuente técnica más seria que pueden citar y les da los valores reales para diseñar.</li>
+      <li><strong>Normas, si aplican:</strong> seguridad eléctrica (NOM-001-SEDE si trabajan con 127 V), residuos electrónicos, o la norma del sector si el prototipo es de salud o alimentos. Si no aplica ninguna, no inventen.</li>
+      <li><strong>Planes y programas de estudio:</strong> la convocatoria los menciona expresamente. Una o dos oraciones que digan en qué unidades de aprendizaje de su carrera se estudian esos principios (por ejemplo, Sistemas Digitales, Electrónica Analógica, la de microcontroladores de 5.º). Eso conecta el prototipo con su formación y con Proyecto Aula.</li>
+    </ol>
+    <details class="conv">
+      <summary>Qué dice la convocatoria sobre el sustento teórico</summary>
+      <div class="cb"><blockquote>Especifica los principios científicos y tecnológicos, en los que se basa su propuesta, de manera concreta: antecedentes, temas, conceptos, procesos, métodos, planes y programas de estudio, normas oficiales en las que se incluye el prototipo propuesto (máximo dos cuartillas).</blockquote></div>
+    </details>
+
+
+    <div class="verde"><b>Hilo verde.</b> Si su prototipo ahorra energía, agua o material, el principio que lo explica va aquí con su fórmula (por ejemplo, potencia consumida P = V·I y energía en kWh para estimar el ahorro). Y si usan componentes recuperados, mencionen la práctica de reúso de residuos electrónicos y, si aplica, la norma de residuos de manejo especial (NOM-161-SEMARNAT-2011).</div>
+    <h3>Cómo leer una hoja de datos</h3>
+    <p>Una hoja de datos tiene 20 páginas pero ustedes necesitan cinco cosas. Búsquenlas en la tabla de “Absolute Maximum Ratings” y “Electrical Characteristics”:</p>
+    <div class="tabla-scroll"><table>
+      <tr><th>Dato</th><th>Dónde dice</th><th>Para qué les sirve</th></tr>
+      <tr><td>Voltaje de alimentación</td><td>Supply voltage, Vcc, Vdd</td><td>Elegir la fuente y no quemar el componente.</td></tr>
+      <tr><td>Corriente máxima</td><td>Output current, Imax, Ic</td><td>Saber si puede mover la carga (LED, relevador, motor) o necesita transistor.</td></tr>
+      <tr><td>Configuración de pines</td><td>Pin configuration, pinout</td><td>Dibujar el esquemático y no conectar al revés.</td></tr>
+      <tr><td>Rango de operación</td><td>Operating range, temperature, frequency</td><td>Saber si funciona en las condiciones de su prototipo.</td></tr>
+      <tr><td>Circuito de aplicación</td><td>Typical application</td><td>El fabricante ya dibujó el circuito básico; es el mejor punto de partida.</td></tr>
+    </table></div>
+
+    <details class="eje">
+      <summary>Ejemplo: sustento teórico del tablero (resumen)</summary>
+      <div class="eje-cuerpo">
+        <p><strong>Ley de Ohm y divisor de voltaje.</strong> Todos los módulos se diseñan con V = I·R; el módulo divisor muestra cómo dos resistencias en serie reparten el voltaje: Vout = Vin · R2 / (R1 + R2).</p>
+        <p><strong>Transistor como interruptor.</strong> Un transistor NPN (2N2222) en saturación permite que una señal pequeña controle una corriente mayor; la resistencia de base se calcula para garantizar saturación según la hoja de datos.</p>
+        <p><strong>Temporizador 555 en modo astable.</strong> Genera una señal cuadrada cuya frecuencia depende de R1, R2 y C: f = 1.44 / ((R1 + 2R2)·C). La hoja de datos del NE555 indica alimentación de 4.5 a 16 V y salida hasta 200 mA.</p>
+        <p><strong>Relevador y diodo de protección.</strong> La bobina del relevador aísla el circuito de control de la carga; el diodo en antiparalelo (1N4007) absorbe el pico de voltaje al desenergizar la bobina.</p>
+        <p><strong>Regulación de voltaje.</strong> Las fuentes recuperadas se regulan con un 7805 para entregar 5 V estables; la hoja de datos marca entrada mínima de 7 V y disipación de calor según la corriente.</p>
+        <p class="soft" style="margin-bottom:0">Cada párrafo cita la hoja de datos correspondiente en la bibliografía.</p>
+      </div>
+    </details>
+
+    <div class="entrega">
+      <div class="eh">Lo que entregas de esta parte</div>
+      <div class="eb">
+        <dl>
+          <dt>Forma</dt><dd>Prosa en 6.5: un párrafo por principio o componente clave, con citas entre paréntesis; fórmulas en el texto, sin demostraciones; una oración sobre unidades de aprendizaje y, si aplica, normas.</dd>
+          <dt>Extensión</dt><dd>Máximo dos cuartillas. Lo usual son cinco a siete párrafos.</dd>
+          <dt>En el ejemplo</dt><dd>Apartado 6.5 del ejemplo: seis párrafos con sus citas. <a href="memoria-ejemplo-tablero.html#6-5-sustento-teorico">Abrir el ejemplo en ese apartado</a></dd>
+          <dt>Qué guardar</dt><dd>Los PDF de las hojas de datos en 02_hojas_de_datos y sus referencias en bibliografia.docx. Anoten en la bitácora qué leyó cada quien.</dd>
+        </dl>
+      </div>
+    </div>
+    <h3>Cómo citar en APA 7 desde ahora</h3>
+    <p>La memoria exige <strong>mínimo cinco fuentes en APA 7.ª edición</strong>. Si van anotando las fuentes conforme investigan, la bibliografía se escribe sola. Los formatos que más van a usar:</p>
+    <table class="apa">
+      <tr><th>Tipo</th><th>Formato</th></tr>
+      <tr><td>Hoja de datos</td><td>Fabricante. (Año). <em>Nombre del componente</em> [Hoja de datos]. URL<br><span class="soft">Ejemplo: Texas Instruments. (2015). <em>NE555 Precision Timers</em> [Hoja de datos]. https://www.ti.com/lit/ds/symlink/ne555.pdf</span></td></tr>
+      <tr><td>Página web</td><td>Autor u organización. (Año, día de mes). <em>Título de la página</em>. Sitio. URL</td></tr>
+      <tr><td>Libro</td><td>Apellido, A. (Año). <em>Título del libro</em> (edición). Editorial.<br><span class="soft">Ejemplo: Boylestad, R. y Nashelsky, L. (2009). <em>Electrónica: teoría de circuitos y dispositivos electrónicos</em> (10.ª ed.). Pearson.</span></td></tr>
+      <tr><td>Patente</td><td>Inventor, A. (Año). <em>Título de la patente</em> (Patente No. XXXX). Oficina de patentes. URL</td></tr>
+      <tr><td>Video</td><td>Autor del canal. (Año, día de mes). <em>Título del video</em> [Video]. YouTube. URL</td></tr>
+    </table>
+    <p>En el texto se cita entre paréntesis: (Texas Instruments, 2015). La bibliografía va en orden alfabético por apellido o nombre de organización.</p>
+  </div>
+</section>
+
+<!-- ================= PARTE E: MATRIZ DE DECISIÓN ================= -->
+<section id="parte-e">
+  <div class="wrap">
+    <div class="parte"><span class="letra">E</span><h2>Elegir la solución con una matriz de decisión</h2></div>
+    <span class="fase">Fase de Design Thinking: Idear (divergir y después decidir)</span>
+
+    <p>Casi siempre hay más de una forma de construir su prototipo: con Arduino o con un 555, con sensor ultrasónico o infrarrojo, en protoboard o en PCB. La matriz de decisión convierte “nos gustó más esta” en “esta es la mejor según cinco criterios”, que es lo que el jurado quiere leer en la metodología.</p>
+
+    <div class="caja guinda">
+      <h4>Antes de la matriz: diverjan 10 minutos</h4>
+      <p>La matriz compara alternativas; la lluvia de ideas las produce. Pongan un cronómetro: cada integrante escribe en notas separadas todas las formas que se le ocurran de resolver la decisión (con qué sensor, cómo montar, cómo alimentar), sin criticar ninguna, aunque parezca absurda. Al terminar, péguenlas, agrupen las parecidas y elijan las 3 más distintas entre sí para llevarlas a la matriz. Guarden la foto de las notas: es evidencia de la fase de idear para la bitácora.</p>
+      <p style="margin-bottom:0">Pregunta que ayuda a abrir: “¿Cómo podríamos [resolver el problema] para [usuario] sin [la limitación principal]?”. Tablero: “¿Cómo podríamos permitir que un alumno pruebe un circuito antes de comprarlo sin que tenga que armarlo?”.</p>
+    </div>
+
+    <h3>Cómo se hace</h3>
+    <ol class="embudo">
+      <li><strong>Escriban 2 o 3 alternativas reales</strong> para la decisión más importante de su diseño (o una matriz por cada decisión grande).</li>
+      <li><strong>Elijan 4 a 6 criterios</strong> y repártanles un peso que sume 100%. Los que casi siempre aplican: costo, disponibilidad de materiales, complejidad (¿lo dominan o pueden aprenderlo?), durabilidad, tiempo de construcción, escalabilidad. <strong>Sustentabilidad es criterio obligatorio</strong> en esta serie, con un peso de al menos 15%, evaluada como ciclo de vida completo: material de origen, consumo en uso, duración y qué pasa al desecharlo.</li>
+      <li><strong>Califiquen cada alternativa del 1 al 5</strong> en cada criterio (5 es lo mejor para ustedes). Justifiquen la calificación con un dato cuando se pueda (precio cotizado, mA de consumo, horas estimadas).</li>
+      <li><strong>Multipliquen calificación por peso y sumen.</strong> La de mayor total es la que construyen. Si dos quedan muy cerca, díganlo y expliquen por qué se inclinaron por una.</li>
+    </ol>
+
+    <h3>Ejemplo del tablero: ¿cómo montar los módulos?</h3>
+    <div class="tabla-scroll">
+    <table>
+      <tr><th>Criterio</th><th>Peso</th><th>A. Protoboard fija</th><th>B. Placa perforada soldada</th><th>C. PCB fabricada</th></tr>
+      <tr><td>Costo</td><td>20%</td><td>5 (≈$60/módulo)</td><td>4 (≈$80/módulo)</td><td>2 (≈$180/módulo con envío)</td></tr>
+      <tr><td>Durabilidad en manos de alumnos</td><td>25%</td><td>1 (los cables se salen)</td><td>4</td><td>5</td></tr>
+      <tr><td>Tiempo de construcción</td><td>15%</td><td>5 (1 h/módulo)</td><td>3 (3 h/módulo)</td><td>2 (diseño + 2 semanas de envío)</td></tr>
+      <tr><td>Facilidad de reparación</td><td>15%</td><td>5</td><td>3</td><td>2</td></tr>
+      <tr><td>Sustentabilidad (ciclo de vida)</td><td>15%</td><td>3 (componentes reutilizables, pero el producto falla pronto)</td><td>4 (durable, reparable, acepta componentes recuperados)</td><td>3 (durable, pero fabricación con químicos y envío)</td></tr>
+      <tr><td>Presentación</td><td>10%</td><td>2</td><td>3</td><td>5</td></tr>
+      <tr><th>Total ponderado</th><th>100%</th><th>3.40</th><th>3.60</th><th>3.20</th></tr>
+    </table>
+    </div>
+    <p><strong>Decisión:</strong> placa perforada soldada para la primera versión, porque es casi tan barata y rápida como la protoboard pero sí resiste el uso de alumnos y es reparable. La PCB queda como mejora para una segunda versión si el tablero se produce en serie (y sería obligatoria si el proyecto fuera de la categoría Maquinaria y equipo).</p>
+    <div class="verde"><b>Hilo verde.</b> Fíjense en la fila de sustentabilidad: la protoboard parece la más “verde” porque sus componentes se reutilizan, pero como producto se descompone pronto y termina en la basura; la placa perforada dura y se repara. Sustentabilidad es el ciclo de vida completo, no solo el material de origen. Ese razonamiento, en dos oraciones, va en la memoria.</div>
+
+    <p class="soft">Fíjense que la matriz no solo elige: también les da el párrafo de “escalabilidad” de la factibilidad técnica y una mejora futura para la conclusión.</p>
+
+    <div class="entrega">
+      <div class="eh">Lo que entregas de esta parte</div>
+      <div class="eb">
+        <dl>
+          <dt>Forma</dt><dd>En el cuerpo (6.6, “Selección de la solución”): un párrafo que diga qué alternativas compararon, con qué criterios y pesos, cuál ganó y con qué puntaje, y por qué. La matriz completa va al anexo A.</dd>
+          <dt>Extensión</dt><dd>Un párrafo de seis a diez líneas en el cuerpo; la matriz, una tabla en el anexo.</dd>
+          <dt>En el ejemplo</dt><dd>Subtítulo “Selección de la solución” y anexo A. <a href="memoria-ejemplo-tablero.html#seleccion-de-la-solucion">Abrir el ejemplo en ese apartado</a></dd>
+          <dt>Qué guardar</dt><dd>La matriz en Excel o en el Word del Avance 2; anoten de dónde salió cada calificación (precio cotizado, horas estimadas) para poder defenderla.</dd>
+        </dl>
+      </div>
+    </div>
+    <details class="eje">
+      <summary>Si tu proyecto fuera el medidor de ruido: ¿con qué detectar el sonido?</summary>
+      <div class="eje-cuerpo">
+        <p>Alternativas reales: <strong>A.</strong> módulo de micrófono con salida digital (solo dice “hay ruido” o “no hay”), <strong>B.</strong> módulo de micrófono con salida analógica leído por microcontrolador, <strong>C.</strong> sensor de sonido con comparador LM393 y LEDs, sin microcontrolador.</p>
+        <p>Criterios y pesos: precisión para distinguir niveles (25%), costo (20%), complejidad para el equipo (20%), posibilidad de registrar eventos (15%), sustentabilidad: consumo y durabilidad (20%).</p>
+        <p style="margin-bottom:0">Resultado típico: B gana si el equipo ya se anima con el microcontrolador (permite tres niveles y registro); C gana si prefieren quedarse en electrónica analógica y aceptan solo dos niveles sin registro. Las dos son válidas: lo importante es que la decisión quede escrita con sus números.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= PARTE F: FACTIBILIDAD TÉCNICA ================= -->
+<section id="parte-f">
+  <div class="wrap">
+    <div class="parte"><span class="letra">F</span><h2>Factibilidad técnica: demostrar que sí se puede construir</h2></div>
+    <span class="fase">Fase de Design Thinking: Prototipar (definir qué se construye primero)</span>
+
+    <p>La convocatoria la define como el análisis de operaciones y materiales, el diseño y funcionamiento del prototipo, <strong>con evidencia de que contemplaron los problemas técnicos y cómo los van a resolver</strong>. Pide tres aspectos: funcionamiento, posibilidad de ampliar o reducir la producción, y disponibilidad de materiales. En este reporte <strong>debe quedar definida</strong>, porque de aquí salen la lista de compras del Reporte 3 y los costos de la factibilidad económica.</p>
+
+    <details class="conv">
+      <summary>Qué dice la convocatoria sobre la factibilidad técnica</summary>
+      <div class="cb"><blockquote>La factibilidad técnica es el análisis de operaciones y materiales que serán utilizados, todo lo relacionado con el diseño y funcionamiento del prototipo planteado; es decir es una evaluación que demuestra que el producto o negocio puede ponerse en marcha y mantenerse, mostrando evidencias de que se han contemplado los problemas técnicos que involucra y la manera de resolverlo para mantenerlo en funcionamiento. Algunos aspectos que deben considerarse son: funcionamiento del producto o servicio; posibilidad de ampliar o reducir la producción (escalas); disponibilidad de materiales y recursos necesarios.</blockquote><p style="margin-bottom:0">Las seis piezas de esta parte cubren exactamente esos aspectos: funcionamiento (MVP, diagrama a bloques, esquemático), materiales y disponibilidad (BOM y recursos), problemas técnicos y su solución (riesgos), escalas (escalabilidad) y el veredicto.</p></div>
+    </details>
+    <h3>Antes de las seis piezas: definan su producto mínimo viable (MVP)</h3>
+    <p>A lo que la convocatoria llama prototipo o dummy, en el mundo del emprendimiento se le llama <strong>producto mínimo viable</strong>: la versión más pequeña del producto que <strong>ya entrega el valor principal</strong> y se puede poner frente a un usuario real para ver si le sirve. No es el producto terminado ni la versión bonita; es la que permite aprender rápido y barato si van por buen camino.</p>
+    <p>Definirlo tiene una consecuencia práctica: todo lo que sigue (diagramas, lista de materiales o BOM, riesgos, cronograma) se hace para el MVP, no para el sueño completo. La pregunta que lo define:</p>
+    <div class="objetivo-armado">
+      <span class="titulo">LA PREGUNTA DEL MVP</span>
+      ¿Qué es <strong>lo mínimo</strong> que debe hacer nuestro prototipo para que un usuario real lo use y nos diga si resuelve su problema?
+    </div>
+    <div class="tabla-scroll"><table>
+      <tr><th>Proyecto</th><th>El sueño completo</th><th>El MVP del Reporte 3</th></tr>
+      <tr><td>Tablero didáctico</td><td>Ocho módulos en gabinete con serigrafía y fichas plastificadas.</td><td><strong>Tres módulos</strong> (divisor de voltaje, transistor como interruptor, 555) en placa perforada sobre base de madera, con ficha impresa, probados por cinco alumnos.</td></tr>
+      <tr><td>Medidor de ruido en aulas</td><td>Pantalla, registro en la nube, app para el profesor.</td><td>Micrófono, microcontrolador y tres LEDs (verde, amarillo, rojo) con umbral ajustable, probado una semana en un salón.</td></tr>
+      <tr><td>Riego automático</td><td>Todo el jardín del plantel con varias zonas y control por celular.</td><td>Un sensor de humedad, una electroválvula y una maceta grande, con registro manual de litros usados durante dos semanas.</td></tr>
+    </table></div>
+    <p>Escriban su MVP en dos o tres oraciones al inicio de la factibilidad técnica. Si en el Reporte 3 el MVP funciona y los usuarios lo validan, en el Reporte 4 le agregan lo que falte; si no funciona, habrán perdido tres semanas y no tres meses.</p>
+
+    <div class="nota-azul">
+      <h4>Revisión de alineación</h4>
+      <p style="margin-bottom:0">Antes de seguir, comparen su MVP con su objetivo general de la Guía 1. Si el MVP no cumple el “¿qué?” y el “¿para qué?” del objetivo, uno de los dos está mal: o el objetivo prometía demasiado y hay que ajustarlo (es válido, avísennos), o el MVP se quedó corto. Mejor detectarlo ahora que en la validación de la DEMS.</p>
+    </div>
+
+    <p>Ya con el MVP definido, la factibilidad técnica completa tiene <strong>seis piezas</strong>. Esta parte la revisa la profesora Margarita; trabájenla con ella.</p>
+
+    <h3>1. Diagrama a bloques</h3>
+    <p>Es el mapa del prototipo sin detalles electrónicos: cajas con flechas que muestran qué entra, qué procesa y qué sale. Se lee de izquierda a derecha y cualquier persona lo entiende.</p>
+    <div class="bloques-demo">
+      <div class="bl in">Entradas<small>Fuente recuperada 12 V · Selector de módulo · Puntos de prueba</small></div>
+      <div class="flecha-h">→</div>
+      <div class="bl proc">Proceso<small>Regulador 5 V · 8 módulos: divisor, LED, transistor, 555, relevador, comparador, puente H, regulador</small></div>
+      <div class="flecha-h">→</div>
+      <div class="bl out">Salidas<small>LED indicadores · Bornes de medición · Carga de prueba (motor, foco)</small></div>
+    </div>
+    <p class="soft">Diagrama a bloques del tablero. Un bloque por función, no por componente.</p>
+    <details class="eje">
+      <summary>Si tu proyecto fuera el medidor de ruido: su diagrama a bloques y su BOM</summary>
+      <div class="eje-cuerpo">
+        <p><strong>Entradas:</strong> módulo de micrófono (señal analógica) · potenciómetro para ajustar el umbral · alimentación 5 V por USB.<br><strong>Proceso:</strong> microcontrolador que lee el nivel, lo compara con el umbral y cuenta cuántas veces se supera.<br><strong>Salidas:</strong> tres LEDs (verde, amarillo, rojo) · buzzer opcional · conteo de eventos en pantalla pequeña.</p>
+        <p style="margin-bottom:0"><strong>BOM del MVP (referencia):</strong> módulo micrófono MAX9814 o KY-038 ($45 a $90), placa Arduino Nano o ESP32 ($120 a $180), 3 LEDs de 10 mm y resistencias ($15), potenciómetro 10 kΩ ($8), buzzer ($10), pantalla OLED 0.96" ($90, opcional), caja de reúso ($0), cable USB recuperado ($0). Total aproximado: $290 a $390.</p>
+      </div>
+    </details>
+
+    <h3>2. Diagrama esquemático</h3>
+    <p>El circuito con símbolos normalizados, valores de cada componente y numeración (R1, R2, C1, Q1, U1). Háganlo en Proteus, que es el que usan en clase, simúlenlo para comprobar voltajes y señales antes de comprar nada, y expórtenlo como imagen para la memoria. Un esquemático por módulo o uno general, según el tamaño. Partan del “circuito de aplicación típica” de la hoja de datos y adáptenlo.</p>
+
+    <h3>3. Lista de materiales (BOM) cotizada</h3>
+    <p>BOM son las siglas en inglés de <em>Bill of Materials</em>, literalmente “factura de materiales”: es el nombre que usa la industria para la lista completa de piezas que lleva un producto, con cantidad y costo, y de ella sale el costo de producción. Todo lo que lleva el prototipo, con cantidad, precio unitario, proveedor y si ya lo tienen. Coticen en serio: tienda en línea o tienda física (República del Salvador en el Centro, AG Electrónica, Steren) y guarden captura o ticket. Lo recuperado o donado se anota con costo $0 pero <strong>con su valor de mercado entre paréntesis</strong>, para que el jurado vea el ahorro real.</p>
+    <div class="tabla-scroll">
+    <table>
+      <tr><th>#</th><th>Componente</th><th>Especificación</th><th>Cant.</th><th>Precio unit.</th><th>Subtotal</th><th>Proveedor</th><th>Estado al cierre del Reporte 2</th></tr>
+      <tr><td>1</td><td>Temporizador</td><td>NE555, DIP-8</td><td>2</td><td>$8</td><td>$16</td><td>Tienda electrónica local</td><td>Comprado y probado</td></tr>
+      <tr><td>2</td><td>Relevador</td><td>5 V, 10 A, SPDT</td><td>2</td><td>$25</td><td>$50</td><td>Tienda electrónica local</td><td>Comprado y probado</td></tr>
+      <tr><td>3</td><td>Transistor NPN</td><td>2N2222</td><td>4</td><td>$5</td><td>$20</td><td>Tienda electrónica local</td><td>Comprado y probado</td></tr>
+      <tr><td>4</td><td>Diodo rectificador</td><td>1N4007</td><td>6</td><td>$2</td><td>$12</td><td>Tienda electrónica local</td><td>Comprado y probado</td></tr>
+      <tr><td>5</td><td>Regulador</td><td>LM7805, TO-220</td><td>2</td><td>$12</td><td>$24</td><td>Tienda electrónica local</td><td>Comprado y probado</td></tr>
+      <tr><td>6</td><td>Resistencias surtidas</td><td>1/4 W, varios valores</td><td>40</td><td>$1</td><td>$40</td><td>Tienda electrónica local</td><td>Comprado y probado</td></tr>
+      <tr><td>7</td><td>Placa perforada</td><td>5 × 7 cm</td><td>8</td><td>$20</td><td>$160</td><td>Mercado Libre</td><td>Comprado</td></tr>
+      <tr><td>8</td><td>Bornes y jacks</td><td>Borne doble, jack banana</td><td>16</td><td>$6</td><td>$96</td><td>Tienda electrónica local</td><td>Comprado y probado</td></tr>
+      <tr><td>9</td><td>Fuente 12 V 2 A</td><td>Recuperada de módem en desuso</td><td>1</td><td>$0 (valor $150)</td><td>$0</td><td>Laboratorio</td><td>Probada (12.3 V)</td></tr>
+      <tr><td>10</td><td>Base de madera</td><td>Triplay de reúso 40 × 30 cm</td><td>1</td><td>$0 (valor $80)</td><td>$0</td><td>Donación</td><td>Cortada a medida</td></tr>
+      <tr><th colspan="5">Costo total de producción</th><th>$418</th><th colspan="2">Valor de lo recuperado: $230</th></tr>
+    </table>
+    </div>
+    <p class="soft" style="font-size:.88rem">Precios de referencia para el ejemplo. El total del BOM es exactamente el “costo total de producción” de la tabla de factibilidad económica que llenarán en el Reporte 3.</p>
+    <p><strong>Cotizar no cierra esta pieza; comprar y probar sí.</strong> En cuanto la profesora Margarita apruebe el BOM, compren todo lo que falte y prueben cada componente antes de soldarlo: continuidad de diodos y pistas, voltaje de salida de la fuente y del regulador con y sin carga, ganancia (hFE) de los transistores, valor real de las resistencias. Un componente dañado detectado en enero cuesta $5; detectado en marzo, con todo soldado, cuesta una semana. La columna “Estado” del BOM se actualiza al cierre del reporte: a esa fecha debe decir “comprado y probado” en casi todas las filas, y el primer módulo ya debe estar en la placa.</p>
+
+    <div class="verde"><b>Hilo verde.</b> En el BOM, agreguen una columna <strong>Origen</strong> con tres valores: nuevo, recuperado o reúso. Al final calculen qué porcentaje del valor total de los materiales viene de recuperado y reúso (tablero: $230 de $648 de valor total, 35%). Ese número es el dato más fuerte del apartado de impacto y nadie lo tiene si no lo anota desde la cotización. Antes de comprar algo, pregunten en el laboratorio si hay equipo en desuso de donde rescatarlo.</div>
+    <h3>4, 5 y 6: disponibilidad, riesgos, escalabilidad y veredicto</h3>
+    <p>Tres piezas cortas que se redactan al final, cuando ya tienen el BOM: un párrafo de disponibilidad, una tabla corta de riesgos y un párrafo de escalabilidad que cierra con el veredicto.</p>
+    <details class="eje">
+      <summary>Cómo se redacta cada una, con el tablero como ejemplo</summary>
+      <div class="eje-cuerpo">
+    <h3>4. Disponibilidad de materiales y recursos</h3>
+    <p>Un párrafo que responda: ¿todo lo del BOM se consigue en México sin esperar semanas? ¿Qué herramientas necesitan (cautín, multímetro, taladro, computadora) y dónde las tienen (laboratorio, casa)? ¿Qué saben hacer ya y qué van a tener que aprender (soldar, simular en Proteus, programar)? Si algo tarda en llegar o es difícil de conseguir, díganlo y propongan sustituto.</p>
+
+    <h3>5. Riesgos técnicos y cómo los van a resolver</h3>
+    <p>Esta es la “evidencia de que contemplaron los problemas técnicos”. Tres a cinco renglones bastan:</p>
+    <div class="tabla-scroll"><table>
+      <tr><th>Riesgo</th><th>Cómo lo detectamos</th><th>Cómo lo resolvemos</th></tr>
+      <tr><td>La fuente recuperada entrega voltaje inestable o distinto al marcado.</td><td>Medir con multímetro con y sin carga antes de montar.</td><td>Regulador 7805 con disipador y capacitores de filtro; si falla, fuente alterna de 9 V.</td></tr>
+      <tr><td>Componentes recuperados dañados.</td><td>Probar cada uno (continuidad, hFE, caída de voltaje) antes de soldar.</td><td>Descartar y reponer; el BOM incluye 20% extra de piezas baratas.</td></tr>
+      <tr><td>Un alumno conecta un módulo al revés o en corto.</td><td>Pruebas de uso con compañeros en el Reporte 3.</td><td>Diodo de protección contra polaridad inversa en cada módulo, bornes con código de color, fusible en la entrada.</td></tr>
+      <tr><td>El relevador o el 7805 se calientan.</td><td>Medir temperatura tras 10 minutos de uso continuo.</td><td>Disipador en el 7805; limitar la carga de prueba a 1 A.</td></tr>
+    </table></div>
+
+    <h3>6. Escalabilidad y veredicto</h3>
+    <p><strong>Escalabilidad:</strong> ¿qué cambia si hacen 1, 10 o 100 unidades? Para el tablero: una unidad se hace en placa perforada en unas 25 horas; para 10, convendría PCB (baja el tiempo a la mitad y el costo unitario de placa) y compra por mayoreo; para 100, se requeriría un proveedor de PCB y ensamblado parcial. Con esto demuestran que pensaron en producción, no solo en el prototipo.</p>
+    <p><strong>Veredicto:</strong> cierren con una oración clara: “El prototipo es técnicamente viable porque todos los componentes están disponibles localmente, el equipo domina o puede aprender en dos semanas las técnicas necesarias (soldadura, medición, captura y simulación en Proteus), los riesgos identificados tienen solución dentro del presupuesto, y la primera versión puede construirse en el periodo del Reporte 3.”</p>
+      </div>
+    </details>
+
+    <div class="entrega">
+      <div class="eh">Lo que entregas de esta parte</div>
+      <div class="eb">
+        <dl>
+          <dt>Forma</dt><dd>En 6.6, subtítulo “Factibilidad técnica”: párrafo del MVP; párrafo de funcionamiento con la Figura del diagrama a bloques y la Figura del esquemático principal; párrafo de lista de materiales con la Tabla resumen del BOM y su total; párrafo de disponibilidad de materiales y recursos; Tabla corta de riesgos; párrafo de escalabilidad; veredicto en una oración. Anexos B (todos los esquemáticos con simulación) y C (BOM detallado con proveedor y capturas).</dd>
+          <dt>Extensión</dt><dd>Una a dos cuartillas en el cuerpo incluyendo figuras y tablas; toda figura y tabla numerada, con pie, y mencionada en el texto antes de aparecer.</dd>
+          <dt>En el ejemplo</dt><dd>Subtítulo “Factibilidad técnica” del ejemplo: figuras 1 y 2, tablas 3 y 4, y anexos B y C. <a href="memoria-ejemplo-tablero.html#factibilidad-tecnica">Abrir el ejemplo en ese apartado</a></dd>
+          <dt>Qué guardar</dt><dd>Proyecto de Proteus y capturas de simulación en 03_diseno; cotizaciones y tickets de compra con fecha en 04_cotizaciones; en la bitácora, la sesión en que definieron el MVP, la de cotización, la de compra y la de prueba de componentes, cada una con foto o video corto.</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="nota-doble">
+      <h4>Por qué esto pesa tanto</h4>
+      <p style="margin-bottom:0">Nos han dicho que el jurado valora mucho dos cosas: que el prototipo <strong>funcione de verdad</strong> y que los <strong>números sean reales</strong>. Las dos nacen aquí. Un diagrama claro y un BOM cotizado en enero son la diferencia entre un prototipo terminado en febrero y uno a medias en abril.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTE G: PROBLEMA, JUSTIFICACIÓN, IMPACTO ================= -->
+<section id="parte-g">
+  <div class="wrap">
+    <div class="parte"><span class="letra">G</span><h2>Planteamiento del problema, justificación e impacto</h2></div>
+    <span class="fase">Fase de Design Thinking: Empatizar y Definir (el problema con datos y voz del usuario)</span>
+
+    <p>Ya tienen la problemática en tres líneas de la ficha. Ahora se formaliza en tres textos que la memoria pide por separado:</p>
+
+    <details class="conv">
+      <summary>Qué dice la convocatoria sobre introducción, justificación e impacto</summary>
+      <div class="cb"><blockquote>6.2 Introducción. Describe el alcance del prototipo, aquí se explican brevemente los antecedentes locales, nacionales e internacionales de los productos o partes. Este apartado debe incluir el planteamiento del problema y la metodología de los procedimientos que se utilizarán (media cuartilla).</blockquote><blockquote>6.4 Justificación. Debe indicar la importancia del impacto y beneficios de manera argumentada de lo que el proyecto contribuirá en el campo que se pretende implementar, destacando los beneficios y utilidad sustancial, en el campo de estudio planteado (una cuartilla).</blockquote><blockquote>Impacto social, tecnológico o desarrollo sustentable y sostenible [...] se considerarán las repercusiones positivas o negativas, que la propuesta tendría en el medio ambiente, la elección de materiales, la materia prima, el proceso de elaboración del producto, etc. (máximo una cuartilla).</blockquote></div>
+    </details>
+    <h3>Planteamiento del problema (dentro de 6.2 Introducción, media cuartilla en total)</h3>
+    <p>La introducción tiene cuatro ingredientes en media cuartilla: <strong>alcance</strong> (qué va a hacer el prototipo y qué no, en una oración), <strong>antecedentes en tres niveles</strong> (qué existe en su plantel o colonia, en México y fuera; dos o tres oraciones que salen del estado del arte), <strong>planteamiento del problema</strong> y <strong>metodología</strong> en una oración. Para el planteamiento, la fórmula: <strong>situación actual + evidencia + consecuencia + pregunta</strong>. Agreguen datos aunque sean propios: una encuesta rápida a 20 compañeros, un conteo, una observación medida. Tablero: “En una encuesta a 24 alumnos de 5.º semestre, 19 dijeron haber tardado más de una semana en encontrar un circuito funcional para su proyecto y 15 compraron componentes que al final no usaron, con un gasto promedio de $180. ¿Cómo reducir ese tiempo y ese gasto?”. La introducción además incluye los antecedentes (dos o tres oraciones sacadas de su estado del arte) y la metodología en una oración (“se siguió un proceso de investigación, diseño, construcción modular y pruebas con usuarios”).</p>
+
+    <div class="caja">
+      <h4>Tres entrevistas cortas, además de la encuesta rápida</h4>
+      <p style="margin-bottom:0">La encuesta rápida da el número; las entrevistas dan la voz. Elijan tres personas que vivan el problema (para el tablero, tres alumnos que ya hayan hecho un proyecto con circuitos) y háganles cinco preguntas abiertas de diez minutos: ¿cuándo fue la última vez que te pasó?, ¿qué hiciste?, ¿cuánto te costó en tiempo y dinero?, ¿qué te hubiera ayudado?, ¿qué no cambiarías? Anoten frases textuales: una cita corta en la justificación (“tardé dos semanas y al final el circuito del video no funcionaba”) vale más que un adjetivo. Las notas de las entrevistas van a la bitácora.</p>
+    </div>
+
+    <h3>Justificación (6.4, una cuartilla)</h3>
+    <p>Responde <strong>por qué vale la pena</strong>: importancia del problema, a quién beneficia y cuánto, qué pasa si no se resuelve, y por qué su solución y no otra. Estructura sugerida en cuatro párrafos: el problema y su magnitud; los beneficiarios directos e indirectos; el beneficio concreto (tiempo, dinero, seguridad, aprendizaje) con números si los tienen; y la aportación a su carrera o a la escuela. Apóyense en lo que ya escribieron en la Guía 1 sobre el eje transversal.</p>
+
+    <div class="verde"><b>Hilo verde.</b> Para el apartado de impacto ya tienen todo si siguieron las notas verdes: la comparación con la competencia (Parte C), el criterio de la matriz (Parte E) y el porcentaje de reúso del BOM (Parte F). Escríbanlo con esos datos, en los dos niveles (construcción y propósito), y no olviden el impacto negativo con su mitigación: el jurado valora la honestidad.</div>
+    <h3>Impacto social, tecnológico y sustentable (borrador, máximo una cuartilla)</h3>
+    <p>La convocatoria pide repercusiones positivas y negativas en el ambiente: elección de materiales, materia prima y proceso de elaboración. Ya trabajaron los dos niveles de sustentabilidad en la ficha; aquí los desarrollan y agregan algo que casi nadie pone y el jurado agradece: <strong>el impacto negativo y cómo lo reducen</strong> (residuos de soldadura, componentes que algún día se desecharán, consumo eléctrico). Tablero: componentes recuperados que evitan desecho electrónico, base de reúso, menor compra de material por parte de alumnos; en contra, uso de estaño y plástico en bornes, mitigado con soldadura sin plomo y diseño reparable.</p>
+    <div class="entrega">
+      <div class="eh">Lo que entregas de esta parte</div>
+      <div class="eb">
+        <dl>
+          <dt>Forma</dt><dd>Tres textos en prosa: 6.2 Introducción (alcance, antecedentes en tres niveles, planteamiento con dato, metodología), 6.4 Justificación (cuatro párrafos) y, dentro de 6.6, “Impacto social, tecnológico y de desarrollo sustentable” (positivo en dos niveles y negativo con mitigación).</dd>
+          <dt>Extensión</dt><dd>Introducción media cuartilla; justificación una cuartilla; impacto máximo una cuartilla.</dd>
+          <dt>En el ejemplo</dt><dd>Apartados 6.2 y 6.4 del ejemplo, y el subtítulo de impacto en 6.6. <a href="memoria-ejemplo-tablero.html#6-2-introduccion">Abrir el ejemplo en ese apartado</a></dd>
+          <dt>Qué guardar</dt><dd>El dato del planteamiento necesita respaldo: guarden el formulario o la hoja de conteo de la encuesta rápida en 06_encuesta y anótenla en la bitácora.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTE H: CRONOGRAMA, ENCUESTA, BITÁCORA ================= -->
+<section id="parte-h">
+  <div class="wrap">
+    <div class="parte"><span class="letra">H</span><h2>Cronograma del equipo, encuesta de mercado y bitácora</h2></div>
+    <span class="fase">Fase de Design Thinking: Prototipar y Evaluar (planear la construcción y cómo se va a probar)</span>
+
+    <details class="conv">
+      <summary>Qué dice la convocatoria sobre cronograma, estudio de mercado y evidencias fotográficas</summary>
+      <div class="cb"><blockquote>Planeación y cronograma de actividades. Descripción de cada etapa del proceso de construcción del prototipo y cronograma de actividades (mínimo una cuartilla).</blockquote><blockquote>Estudio de Mercado: tiene como objetivo identificar la aceptación del prototipo entre el público objetivo, así como analizar la competencia existente y determinar la viabilidad del proyecto.</blockquote><blockquote>Evidencias fotográficas. Anexar fotografías secuenciales que describan claramente el proceso de elaboración del prototipo por los participantes. Se debe incluir nota al pie de las imágenes (cinco evidencias en formato jpg máximo por foto 2 MB).</blockquote></div>
+    </details>
+    <h3>Cronograma de actividades (6.6, mínimo una cuartilla)</h3>
+    <p>La convocatoria pide dos cosas aquí: la <strong>descripción de cada etapa</strong> (un párrafo por etapa) y el <strong>cronograma</strong>, que por convención es una tabla tipo Gantt: actividades en renglones, semanas en columnas agrupadas por mes, responsable, y las celdas sombreadas en las semanas en que se trabaja cada actividad. Las dos van en el cuerpo. Usen las fechas reales de los reportes de la Parte A. Ejemplo de renglones para el tablero (en el ejemplo de la memoria está la tabla completa por semanas):</p>
+    <div class="tabla-scroll">
+    <table>
+      <tr><th>Etapa / actividad</th><th>Responsable</th><th>Rep. 2<br>15 dic a 25 ene</th><th>Rep. 3<br>26 ene a 22 feb</th><th>Rep. 4<br>23 feb a 5 abr</th><th>Rep. 5<br>6 a 30 abr</th></tr>
+      <tr><td>Estado del arte y sustento teórico</td><td>Todo el equipo</td><td>X</td><td></td><td></td><td></td></tr>
+      <tr><td>Matriz de decisión, diagramas y BOM</td><td>Ana y Luis</td><td>X</td><td></td><td></td><td></td></tr>
+      <tr><td>Compra y prueba de componentes</td><td>Luis</td><td></td><td>X</td><td></td><td></td></tr>
+      <tr><td>Construcción de módulos 1 a 4</td><td>Ana y Luis</td><td></td><td>X</td><td></td><td></td></tr>
+      <tr><td>Construcción de módulos 5 a 8 y base</td><td>Todo el equipo</td><td></td><td>X</td><td>X</td><td></td></tr>
+      <tr><td>Encuesta de mercado y pruebas con usuarios</td><td>Sofía</td><td>diseño</td><td>X</td><td></td><td></td></tr>
+      <tr><td>Tablas económica y financiera</td><td>Sofía</td><td></td><td>X</td><td></td><td></td></tr>
+      <tr><td>Fichas técnicas e instructivo</td><td>Diego</td><td></td><td></td><td>X</td><td></td></tr>
+      <tr><td>Video, folleto, memoria final, registro</td><td>Todo el equipo</td><td></td><td></td><td>X</td><td></td></tr>
+      <tr><td>Correcciones y ensayo de presentación</td><td>Todo el equipo</td><td></td><td></td><td></td><td>X</td></tr>
+    </table>
+    </div>
+
+    <h3>Diseño de la encuesta de mercado</h3>
+    <p>La encuesta se <strong>aplica en el Reporte 3</strong>, cuando ya tengan algo que mostrar; en este reporte solo la diseñan. Definan: <strong>a quién</strong> (su público objetivo; para el tablero, alumnos de 3.º a 6.º que cursan materias con proyecto), <strong>cuántos</strong> (mínimo 30 para que los porcentajes signifiquen algo), <strong>cómo</strong> (Google Forms o en papel, en recesos), y <strong>6 a 8 preguntas</strong> que cubran: si tienen el problema, cuánto les cuesta hoy, si usarían la solución, cuánto pagarían (en rangos) y qué le agregarían. Ejemplo para el tablero:</p>
+    <ol>
+      <li>¿Has tenido que buscar en internet un circuito para un proyecto escolar? (Sí / No)</li>
+      <li>¿Cuánto tiempo tardaste en encontrar uno que funcionara? (menos de 1 día / 1 a 3 días / una semana / más)</li>
+      <li>¿Has comprado componentes que al final no usaste? (Sí / No)</li>
+      <li>Si respondiste que sí, ¿cuánto gastaste en ellos aproximadamente? (menos de $100 / $100 a $300 / más de $300)</li>
+      <li>Si en el laboratorio hubiera un tablero con los circuitos básicos ya armados para probarlos antes de comprar, ¿lo usarías? (Seguro / Tal vez / No)</li>
+      <li>¿Qué circuitos te gustaría que tuviera? (lista con casillas)</li>
+      <li>Si se vendiera un tablero así para tu equipo, ¿cuánto pagarían? (menos de $300 / $300 a $500 / $500 a $800 / más)</li>
+      <li>¿Qué le agregarías o cambiarías?</li>
+    </ol>
+    <p><strong>Cómo aplicarla y cómo guardar las respuestas.</strong> Si la hacen en papel, escaneen o fotografíen cada hoja contestada y guárdenlas en 06_encuesta: son la evidencia de que la aplicaron. Si la hacen en línea (Google Forms o Tally), generen el código QR del formulario e imprímanlo en media hoja: en los recesos basta con que el encuestado lo escanee desde su celular. Al terminar, descarguen las respuestas como Excel y guarden en 06_encuesta el enlace del formulario, el QR y ese archivo. En ambos casos, la encuesta es anónima: no pidan nombre ni boleta.</p>
+    <p><strong>Qué pueden pedirle a la inteligencia artificial con las respuestas.</strong> Cuando tengan el Excel (Reporte 3), pueden pedirle a una IA que haga el conteo, no la interpretación. Un mensaje que funciona: <em>“Te comparto las respuestas de una encuesta a [N] alumnos sobre [tema]. Para cada pregunta cerrada calcula el número y el porcentaje de cada opción; para la pregunta de precio dime el rango más elegido; agrupa las respuestas abiertas por tema y dime cuántas hay en cada grupo. No inventes datos; si algo está incompleto, dímelo.”</em> Después verifiquen al menos dos conteos a mano o con una tabla dinámica en Excel, porque la IA se equivoca contando, y redacten ustedes el análisis: qué significa que el 70% pagaría entre $300 y $500 es una conclusión del equipo, no de la herramienta. Las gráficas sí pueden hacerlas en Excel o pedirle a la IA el código; la fuente de datos siempre es su archivo.</p>
+    <p class="soft">Regla de diseño: una sola cosa por pregunta; si una pregunta lleva dos signos de interrogación, son dos preguntas. Las respuestas 5 y 7 son las que alimentan la factibilidad económica: aceptación y precio. Antes de aplicarla, en la Guía 3 van a definir con precisión a quién va dirigida (ficha de persona y “trabajo por hacer” del usuario) y a vaciar todo en un Lean Canvas, la hoja que convierte su prototipo en producto.</p>
+
+    <div class="verde"><b>Hilo verde.</b> En la encuesta, consideren una pregunta sobre si el usuario valora que el producto esté hecho con material recuperado o consuma poco; la respuesta les sirve para la propuesta de valor. En la bitácora, cada componente recuperado se anota con su origen (“relevador rescatado de una fuente de PC del laboratorio”) y foto: esa trazabilidad es la evidencia del nivel 1 de sustentabilidad.</div>
+    <h3>Bitácora de construcción (empieza ahora)</h3>
+    <p>Una entrada por sesión de trabajo: fecha, quiénes, qué hicieron, materiales usados, problemas, siguiente paso, y <strong>una foto con pie de foto</strong> o un video corto cuando algo se mueve, suena o enciende (una prueba con el multímetro, el relevador conmutando). La memoria exige cinco evidencias fotográficas del proceso (JPG, máximo 2 MB, con nota al pie) y el video final de 4 minutos se arma con esos clips; nadie puede regresar en abril a grabar lo que pasó en enero. Las fotos de la cotización, de la prueba de componentes y del primer esquemático en pantalla ya cuentan como proceso. Lleven la bitácora en un documento compartido del equipo.</p>
+    <div class="entrega">
+      <div class="eh">Lo que entregas de esta parte</div>
+      <div class="eb">
+        <dl>
+          <dt>Forma</dt><dd>Cronograma: un párrafo por etapa más la tabla Gantt por semanas (cuerpo) y el cronograma con fechas y entregables (anexo E). Encuesta: en este reporte solo el cuestionario como instrumento (anexo D) y, en el cuerpo, el párrafo que dice a quién, cuántos y cómo se aplicará. Bitácora: el extracto en el anexo F.</dd>
+          <dt>Extensión</dt><dd>Cronograma mínimo una cuartilla entre descripción y tabla. Cuestionario: una página. Bitácora: las entradas que lleven.</dd>
+          <dt>En el ejemplo</dt><dd>Tabla 1 y anexos D, E y F del ejemplo. <a href="memoria-ejemplo-tablero.html#planeacion-y-cronograma-de-actividades">Abrir el ejemplo en ese apartado</a></dd>
+          <dt>Qué guardar</dt><dd>Las fotos de la bitácora en 05_bitacora en JPG de máximo 2 MB, nombradas por fecha y con su pie de foto escrito en la bitácora, y los videos cortos de pruebas en su subcarpeta; de ahí saldrán las cinco evidencias secuenciales que exige la memoria y el material del video. El cuestionario, el QR y el enlace del formulario en 06_encuesta. Y el enlace de la carpeta del equipo, compartido con las asesoras.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTE I: ENTREGA ================= -->
+<section id="parte-i">
+  <div class="wrap">
+    <div class="parte"><span class="letra">I</span><h2>Entrega: el Avance 2 y el Reporte Mensual 2</h2></div>
+
+    <h3>Estructura del Avance 2 (un documento por equipo)</h3>
+    <p>Ya en formato de memoria: Arial 11, títulos en negritas Arial 12, interlineado sencillo, justificado. Los apartados van en el orden de la memoria técnica para que en abril solo copien y peguen:</p>
+    <ol class="esp">
+      <li><strong>Portada:</strong> nombre del prototipo, categoría, ejes, integrantes, grupo, asesoras, fecha y el enlace a la carpeta del equipo en Drive.</li>
+      <li><strong>Reparto del equipo</strong> (solo en el Avance, no en la memoria final): la tabla de parte, responsable, apoyo y fecha, ya llenada.</li>
+      <li><strong>Introducción (6.2):</strong> planteamiento del problema con datos, antecedentes (del estado del arte) y metodología en una oración. Media cuartilla.</li>
+      <li><strong>Objetivos (6.3):</strong> general y específicos, corregidos con las observaciones del Reporte 1.</li>
+      <li><strong>Justificación (6.4):</strong> una cuartilla.</li>
+      <li><strong>Sustento teórico (6.5):</strong> máximo dos cuartillas, con citas.</li>
+      <li><strong>Estudio de pertinencia:</strong> tabla de productos y patentes más el párrafo de grado de innovación.</li>
+      <li><strong>Selección de la solución:</strong> resultado de la lluvia de ideas (foto de las notas en la bitácora), matriz de decisión con criterio de sustentabilidad y decisión argumentada.</li>
+      <li><strong>Factibilidad técnica:</strong> definición del MVP, diagrama a bloques, esquemático, BOM cotizado, disponibilidad, riesgos, escalabilidad y veredicto.</li>
+      <li><strong>Impacto social, tecnológico y sustentable:</strong> borrador, máximo una cuartilla.</li>
+      <li><strong>Cronograma de actividades:</strong> tabla con las fechas de los reportes y responsables.</li>
+      <li><strong>Diseño de la encuesta de mercado:</strong> público, muestra, medio y preguntas.</li>
+      <li><strong>Bibliografía (6.9):</strong> APA 7, mínimo cinco fuentes, en orden alfabético.</li>
+      <li><strong>Anexos</strong> (se citan desde el cuerpo, “véase anexo C”; para el concurso solo van los técnicos indispensables, para Proyecto Aula o tesina van todos): A, matriz de decisión completa; B, esquemáticos de todos los módulos; C, BOM detallado con proveedor; D, cuestionario de la encuesta por secciones; E, cronograma Gantt; F, bitácora con fotos; G, capturas de búsquedas y cotizaciones. En el cuerpo va solo lo que el jurado necesita para calificar; el resto es respaldo.</li>
+    </ol>
+
+    <div class="nota-azul">
+      <h4>Antes de redactar, abran el ejemplo</h4>
+      <p style="margin-bottom:0">Comparen cada apartado con el documento “La memoria técnica en construcción: ejemplo del tablero”: ahí está cómo se ve cada uno ya terminado, con el formato real y sus anexos. Recuerden que el tablero es el ejemplo de las asesoras; su memoria habla de su prototipo, con sus datos y sus fuentes. <a class="btn" href="memoria-ejemplo-tablero.html">Leer el ejemplo en pantalla</a> <a class="btn" href="memoria-ejemplo-tablero.pdf" download>PDF con el formato real</a> <a class="btn" href="memoria-ejemplo-tablero.docx" download>Word editable</a></p>
+    </div>
+
+    <h3>Lista de cotejo antes de entregar</h3>
+    <div class="caja">
+      <div class="check-row"><div class="box"></div><span>Investigamos al menos cuatro productos o proyectos existentes, con liga y precio, y buscamos patentes en Google Patents y el IMPI.</span></div>
+      <div class="check-row"><div class="box"></div><span>Podemos responder la prueba del juez en dos oraciones y lo escribimos en el párrafo de innovación.</span></div>
+      <div class="check-row"><div class="box"></div><span>El sustento teórico solo habla de lo que nuestro circuito usa y cita las hojas de datos.</span></div>
+      <div class="check-row"><div class="box"></div><span>La matriz de decisión tiene al menos dos alternativas reales y pesos que suman 100%.</span></div>
+      <div class="check-row"><div class="box"></div><span>Definimos el MVP en dos o tres oraciones y cumple el “qué” y el “para qué” de nuestro objetivo general.</span></div>
+      <div class="check-row"><div class="box"></div><span>Tenemos diagrama a bloques, esquemático con valores y BOM con precio, proveedor y total.</span></div>
+      <div class="check-row"><div class="box"></div><span>Identificamos al menos tres riesgos técnicos con su solución y escribimos el veredicto de viabilidad.</span></div>
+      <div class="check-row"><div class="box"></div><span>Los componentes del BOM ya están comprados y probados uno por uno, con foto o video en la bitácora, y el primer módulo está en armado.</span></div>
+      <div class="check-row"><div class="box"></div><span>La carpeta del equipo en Drive tiene la estructura de siete subcarpetas, está compartida con las asesoras y el enlace va en la portada del Avance 2.</span></div>
+      <div class="check-row"><div class="box"></div><span>El planteamiento del problema tiene al menos un dato (encuesta, conteo o medición) y al menos una voz de usuario (entrevista).</span></div>
+      <div class="check-row"><div class="box"></div><span>La sustentabilidad aparece como criterio en la matriz, como porcentaje de reúso en el BOM y como diferencia frente a la competencia, no solo en el apartado de impacto.</span></div>
+      <div class="check-row"><div class="box"></div><span>El cronograma usa las fechas reales de los reportes y tiene responsable por actividad.</span></div>
+      <div class="check-row"><div class="box"></div><span>Hay mínimo cinco fuentes en APA 7 y todas se citan en el texto.</span></div>
+      <div class="check-row"><div class="box"></div><span>La bitácora ya tiene entradas con fotos y el documento está en Arial 11/12, justificado y sin faltas de ortografía.</span></div>
+    </div>
+
+    <h3>Y el Reporte Mensual 2 de servicio social</h3>
+    <p>Es <strong>individual</strong>, aunque el Avance 2 sea del equipo. Cada quien redacta en párrafos qué le tocó: qué productos investigó y qué encontró, qué hojas de datos leyó, qué parte del diseño dibujó, qué cotizó y dónde, qué redactó. Tres o cuatro párrafos en primera persona con lo que aprendió y las dificultades que tuvo. El Control de Asistencia con las fechas de la tabla que les dimos (15 al 18 de diciembre y del 4 al 25 de enero; las vacaciones no se reportan).</p>
+
+    <div class="alerta">
+      <h4>Una advertencia sobre copiar y sobre la inteligencia artificial</h4>
+      <p>El estado del arte y el sustento teórico se escriben <strong>con sus palabras</strong>, citando la fuente. Copiar párrafos de internet o de otro equipo, aunque sea con cambios, se nota, descalifica en el concurso y es falta en Proyecto Aula. Si una frase es textual, va entre comillas con su cita. Y para las fichas e imágenes: todas deben ser de su propio prototipo o de su propia búsqueda, no imágenes genéricas.</p>
+      <p style="margin-bottom:0">Sobre la inteligencia artificial: la convocatoria la prohíbe en el video y firman una carta de originalidad por todo el trabajo. Pueden usarla para <strong>revisar</strong> lo que ustedes escribieron (ortografía, redacción, formato Arial 11/12, que no falte ningún apartado, que las citas sigan APA 7). No la usen para redactar apartados, inventar datos ni generar imágenes. Regla simple: si no pueden explicar un párrafo con sus palabras frente al jurado, no es suyo. La lista completa de revisión final está al cierre del ejemplo de la memoria.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Guía 2 de la serie de acompañamiento para el Concurso “Premio a los Mejores Prototipos del Nivel Medio Superior”. Elaborada por las asesoras del proyecto para alumnos de 5.º semestre de Técnico en Sistemas Digitales. <a href="index.html">Inicio de la serie</a>. Anterior: <a href="guia-1-problematica-y-objetivos.html">Guía 1, problemática, objetivos y ejes</a>. Próxima guía: construcción, pruebas y factibilidad económica y financiera.
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('beforeprint', function(){ document.querySelectorAll('details').forEach(function(d){ d.open = true; }); });
+</script>
+</body>
+</html>
